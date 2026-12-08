@@ -2,7 +2,7 @@
 #include <Adafruit_Sensor.h>
 #include <Adafruit_BNO055.h>
 
-Adafruit_BNO055 bno(55, 0x28);
+Adafruit_BNO055 bno(55, 0x29);
 
 void setup() {
   Serial.begin(115200);
