@@ -1,0 +1,16 @@
+{
+  "config": {
+    "angle_threshold": 30,
+    "manual_alert": false,
+    "stretch_threshold": 250
+  },
+  "live": {
+    "angle_deg": 18.4,
+    "ready": true,
+    "stretch_adc": 2180,
+    "stretch_diff": 42,
+    "uptime_ms": 522894,
+    "warning_active": false,
+    "warning_reason": "NONE"
+  }
+}
