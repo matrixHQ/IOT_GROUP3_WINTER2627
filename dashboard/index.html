@@ -153,7 +153,7 @@
     <div id="readinessBadge" class="badge">DEVICE: WAITING FOR STREAM</div>
   </header>
 
-  <!-- US #1 & US #5: Immediate In-Session Alert Banner -->
+  <!-- Config error or US #1 & US #5 In-Session Alert Banner -->
   <div id="alertBanner" class="banner"></div>
 
   <!-- No-Hardware Testing Panel -->
@@ -237,21 +237,22 @@
     </table>
   </div>
 
+  <!-- Loads local git-ignored window.FIREBASE_CONFIG -->
+  <script src="config.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
       getDatabase, ref, onValue, set, push, update, remove, query, limitToLast, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
-    // PASTE YOUR FIREBASE WEB APP CONFIG HERE:
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR-PROJECT-ID.firebaseapp.com",
-      databaseURL: "https://YOUR-PROJECT-ID-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "YOUR-PROJECT-ID"
-    };
+    const bannerEl = document.getElementById("alertBanner");
+    if (!window.FIREBASE_CONFIG || window.FIREBASE_CONFIG.apiKey === "YOUR_API_KEY") {
+      bannerEl.textContent = "MISSING CONFIG: Copy config.example.js to config.js and add your Firebase Web App credentials.";
+      bannerEl.className = "banner show";
+      throw new Error("Missing local config.js");
+    }
 
-    const app = initializeApp(firebaseConfig);
+    const app = initializeApp(window.FIREBASE_CONFIG);
     const db = getDatabase(app);
 
     let lastPacketLocalMs = 0;
@@ -271,7 +272,6 @@
         `Last update: ${new Date().toLocaleTimeString()}`;
 
       const statusEl = document.getElementById("statusVal");
-      const bannerEl = document.getElementById("alertBanner");
       const badgeEl  = document.getElementById("readinessBadge");
 
       if (d.warning_active) {
