@@ -2,7 +2,7 @@
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
 #include <Adafruit_BNO055.h>
-#include <driver/i2s.h>
+#include <driver/i2s_std.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -13,18 +13,18 @@
 #include "secrets.h"
 
 // --------------------------------
-// Hardware Pins & Constants (Matches IT-7)
+// Hardware Pins & Constants
 // --------------------------------
 #define STRETCH_PIN 34
 #define SDA_PIN 21
 #define SCL_PIN 22
 
-#define VIBRATION_PIN 25
-#define LED_PIN 23
+#define VIBRATION_PIN 33
+#define LED_PIN 32
 
 #define I2S_BCLK 26
 #define I2S_LRC 27
-#define I2S_DIN 33
+#define I2S_DIN 25
 
 #define SAMPLE_RATE 32000
 #define BUFFER_SIZE 256
@@ -46,6 +46,8 @@
 Adafruit_BNO055 bno29(55, 0x29);
 Adafruit_BNO055 bno28(55, 0x28);
 Adafruit_BNO055* bno = nullptr;
+
+i2s_chan_handle_t tx_chan = NULL;
 
 imu::Quaternion initialOrientation;
 
@@ -191,32 +193,31 @@ float calculateAngle(imu::Quaternion q) {
 }
 
 // --------------------------------
-// I2S Audio Configuration
+// I2S Standard Audio Configuration (ESP-IDF 5.x)
 // --------------------------------
 void setupAudio() {
-  i2s_config_t config = {};
+  i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER);
+  chan_cfg.dma_desc_num = 4;
+  chan_cfg.dma_frame_num = BUFFER_SIZE;
+  chan_cfg.auto_clear = true;
 
-  config.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX);
-  config.sample_rate = SAMPLE_RATE;
-  config.bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT;
-  config.channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT;
-  config.communication_format = I2S_COMM_FORMAT_STAND_I2S;
-  config.dma_buf_count = 4;
-  config.dma_buf_len = BUFFER_SIZE;
-  config.tx_desc_auto_clear = true;
+  checkError(i2s_new_channel(&chan_cfg, &tx_chan, NULL));
 
-  i2s_pin_config_t pins = {};
+  i2s_std_config_t std_cfg = {};
+  std_cfg.clk_cfg  = I2S_STD_CLK_DEFAULT_CONFIG(SAMPLE_RATE);
+  std_cfg.slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);
+  std_cfg.gpio_cfg.mclk = I2S_GPIO_UNUSED;
+  std_cfg.gpio_cfg.bclk = (gpio_num_t)I2S_BCLK;
+  std_cfg.gpio_cfg.ws   = (gpio_num_t)I2S_LRC;
+  std_cfg.gpio_cfg.dout = (gpio_num_t)I2S_DIN;
+  std_cfg.gpio_cfg.din  = I2S_GPIO_UNUSED;
+  std_cfg.gpio_cfg.invert_flags.mclk_inv = false;
+  std_cfg.gpio_cfg.invert_flags.bclk_inv = false;
+  std_cfg.gpio_cfg.invert_flags.ws_inv   = false;
 
-  pins.mck_io_num = I2S_PIN_NO_CHANGE;
-  pins.bck_io_num = I2S_BCLK;
-  pins.ws_io_num = I2S_LRC;
-  pins.data_out_num = I2S_DIN;
-  pins.data_in_num = I2S_PIN_NO_CHANGE;
+  checkError(i2s_channel_init_std_mode(tx_chan, &std_cfg));
+  checkError(i2s_channel_enable(tx_chan));
 
-  checkError(i2s_driver_install(I2S_NUM_0, &config, 0, NULL));
-  checkError(i2s_set_pin(I2S_NUM_0, &pins));
-
-  i2s_zero_dma_buffer(I2S_NUM_0);
   Serial.println("[PASS] Audio initialized");
 }
 
@@ -272,12 +273,12 @@ void audioTask(void* parameter) {
 
     size_t bytesWritten = 0;
 
-    esp_err_t result = i2s_write(
-      I2S_NUM_0,
+    esp_err_t result = i2s_channel_write(
+      tx_chan,
       audioBuffer,
       sizeof(audioBuffer),
       &bytesWritten,
-      pdMS_TO_TICKS(100)
+      100
     );
 
     if (result != ESP_OK || bytesWritten != sizeof(audioBuffer)) {
@@ -292,6 +293,9 @@ void audioTask(void* parameter) {
 // --------------------------------
 void firebaseSyncTask(void* parameter) {
   unsigned long lastConfigPull = 0;
+
+  WiFiClientSecure client;
+  client.setInsecure();
 
   while (true) {
     if (WiFi.status() == WL_CONNECTED) {
@@ -322,11 +326,7 @@ void firebaseSyncTask(void* parameter) {
       pendingLogEvent = false;
       xSemaphoreGive(dataMutex);
 
-      WiFiClientSecure client;
-      client.setInsecure();
-
       HTTPClient http;
-      http.setReuse(false);
       http.setTimeout(3000);
 
       // A. PUT live telemetry to /live.json (US #1, US #3, US #5)
@@ -449,7 +449,7 @@ void setup() {
   // Connect Wi-Fi before sensor baseline calibration so RF power settles first
   setupWiFi();
 
-  if (xTaskCreatePinnedToCore(firebaseSyncTask, "FirebaseSync", 8192, NULL, 1, NULL, 0) != pdPASS) {
+  if (xTaskCreatePinnedToCore(firebaseSyncTask, "FirebaseSync", 16384, NULL, 1, NULL, 0) != pdPASS) {
     Serial.println("[FAIL] Firebase sync task creation");
     while (true) delay(1000);
   }
@@ -515,7 +515,8 @@ void loop() {
   }
 
   filteredStretch = 0.3f * rawStretch + 0.7f * filteredStretch;
-  float stretchDifference = baselineStretch - filteredStretch;
+  // Pull-up 10 kOhm to 3V3 + flex sensor to GND: stretching increases ADC reading
+  float stretchDifference = filteredStretch - baselineStretch;
 
   // Read latest remote thresholds from Firebase
   float activeAngleThresh;
