@@ -1,4 +1,4 @@
-const int MOTOR_PIN = 25;
+const int MOTOR_PIN = 33;
 
 void setup() {
   Serial.begin(115200);
