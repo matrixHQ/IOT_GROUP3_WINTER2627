@@ -161,7 +161,7 @@
     <strong>No-Hardware Test Simulator</strong>
     <span class="metric-sub">(Test Firebase &amp; Dashboard before connecting ESP32)</span>
     <div class="sim-actions">
-      <button type="button" class="secondary" id="simNormalBtn">Simulate Normal Flexion (18°)</button>
+      <button type="button" class="secondary" id="simNormalBtn">Simulate 18° Flexion</button>
       <button type="button" class="danger" id="simWarnBtn">Simulate Unsafe Angle Violation (54°)</button>
       <button type="button" class="ghost" id="clearLogsBtn">Clear Violation Logs</button>
     </div>
@@ -257,27 +257,29 @@
 
     let lastPacketLocalMs = 0;
     let currentAngleThresh = 45.0;
+    let lastLiveData = null;
 
-    // 1. Live telemetry listener (/live)
-    onValue(ref(db, "live"), (snapshot) => {
-      const d = snapshot.val();
+    function renderLiveTelemetry(d) {
       if (!d) return;
 
-      lastPacketLocalMs = Date.now();
       document.getElementById("angleVal").textContent = `${Number(d.angle_deg).toFixed(1)} °`;
       document.getElementById("stretchVal").textContent = `${d.stretch_adc} ADC`;
       document.getElementById("stretchDiffLabel").textContent =
         `Deviation: ${d.stretch_diff !== undefined ? Number(d.stretch_diff).toFixed(0) : "--"} ADC`;
-      document.getElementById("lastUpdateLabel").textContent =
-        `Last update: ${new Date().toLocaleTimeString()}`;
 
       const statusEl = document.getElementById("statusVal");
       const badgeEl  = document.getElementById("readinessBadge");
 
-      if (d.warning_active) {
-        statusEl.textContent = `UNSAFE (${d.warning_reason})`;
+      const angleBreached = Number(d.angle_deg) >= currentAngleThresh;
+      const isUnsafe = Boolean(d.warning_active) || angleBreached;
+      const activeReason = d.warning_reason && d.warning_reason !== "NONE"
+        ? d.warning_reason
+        : "ANGLE";
+
+      if (isUnsafe) {
+        statusEl.textContent = `UNSAFE (${activeReason})`;
         statusEl.className = "metric-val status-warn";
-        bannerEl.textContent = `MOVEMENT ALERT: ${d.warning_reason} exceeded prescribed threshold!`;
+        bannerEl.textContent = `MOVEMENT ALERT: ${activeReason} exceeded prescribed threshold!`;
         bannerEl.className = "banner show";
       } else {
         statusEl.textContent = "SAFE RANGE";
@@ -289,6 +291,19 @@
         badgeEl.textContent = "DEVICE: CALIBRATED & READY";
         badgeEl.className = "badge ready";
       }
+    }
+
+    // 1. Live telemetry listener (/live)
+    onValue(ref(db, "live"), (snapshot) => {
+      const d = snapshot.val();
+      if (!d) return;
+
+      lastLiveData = d;
+      lastPacketLocalMs = Date.now();
+      document.getElementById("lastUpdateLabel").textContent =
+        `Last update: ${new Date().toLocaleTimeString()}`;
+
+      renderLiveTelemetry(d);
     });
 
     // Heartbeat freshness check for US #3 Readiness indicator
@@ -314,6 +329,11 @@
       }
       if (c.manual_alert !== undefined) {
         document.getElementById("manualAlertInput").checked = Boolean(c.manual_alert);
+      }
+
+      // Immediately re-evaluate live status against the updated threshold
+      if (lastLiveData) {
+        renderLiveTelemetry(lastLiveData);
       }
     });
 
@@ -372,15 +392,27 @@
 
     // 5. No-Hardware Simulator Handlers
     document.getElementById("simNormalBtn").addEventListener("click", async () => {
+      const simAngle = 18.4;
+      const isViolation = simAngle >= currentAngleThresh;
+
       await set(ref(db, "live"), {
         ready: true,
-        angle_deg: 18.4,
+        angle_deg: simAngle,
         stretch_adc: 2180,
         stretch_diff: 42,
-        warning_active: false,
-        warning_reason: "NONE",
+        warning_active: isViolation,
+        warning_reason: isViolation ? "ANGLE" : "NONE",
         uptime_ms: performance.now() | 0
       });
+
+      if (isViolation) {
+        await push(ref(db, "logs"), {
+          created_at: serverTimestamp(),
+          angle_deg: simAngle,
+          stretch_adc: 2180,
+          reason: "ANGLE"
+        });
+      }
     });
 
     document.getElementById("simWarnBtn").addEventListener("click", async () => {
