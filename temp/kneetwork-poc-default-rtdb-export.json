@@ -9,8 +9,58 @@
     "ready": true,
     "stretch_adc": 2180,
     "stretch_diff": 42,
-    "uptime_ms": 522894,
+    "uptime_ms": 39859,
     "warning_active": false,
     "warning_reason": "NONE"
+  },
+  "logs": {
+    "-P8uvBbqS_6AfgbCfYw5": {
+      "angle_deg": 54,
+      "created_at": 1797358668368,
+      "reason": "ANGLE+STRETCH",
+      "stretch_adc": 1920
+    },
+    "-P8uvBm-zOtp_FPvdFbx": {
+      "angle_deg": 54,
+      "created_at": 1797358669015,
+      "reason": "ANGLE+STRETCH",
+      "stretch_adc": 1920
+    },
+    "-P8uvKYtKLOF-FTmwyec": {
+      "angle_deg": 18.4,
+      "created_at": 1797358704979,
+      "reason": "ANGLE",
+      "stretch_adc": 2180
+    },
+    "-P8uvN_SD9UNsGB9FQHO": {
+      "angle_deg": 54,
+      "created_at": 1797358717371,
+      "reason": "ANGLE+STRETCH",
+      "stretch_adc": 1920
+    },
+    "-P8uw977khZRnphTcG48": {
+      "angle_deg": 54,
+      "created_at": 1797358920307,
+      "reason": "ANGLE+STRETCH",
+      "stretch_adc": 1920
+    },
+    "-P8uwAm0V0jiwsrtPoY6": {
+      "angle_deg": 54,
+      "created_at": 1797358927087,
+      "reason": "ANGLE+STRETCH",
+      "stretch_adc": 1920
+    },
+    "-P8uwC2cULumErV_6DyX": {
+      "angle_deg": 18.4,
+      "created_at": 1797358932309,
+      "reason": "ANGLE",
+      "stretch_adc": 2180
+    },
+    "-P8uwFh9D6edIxluya_R": {
+      "angle_deg": 54,
+      "created_at": 1797358947253,
+      "reason": "ANGLE+STRETCH",
+      "stretch_adc": 1920
+    }
   }
 }

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kneetwork — Clinical &amp; Patient POC Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -186,6 +187,12 @@
     </div>
   </div>
 
+  <!-- Real-Time Angle vs. Threshold Graph (US #6 & US #9 preview) -->
+  <div class="card" style="margin-bottom: 1.25rem;">
+    <h2>Real-Time Knee Flexion vs. Safe Limit (Last 30 Samples)</h2>
+    <canvas id="angleChart" height="90"></canvas>
+  </div>
+
   <div class="grid-2">
     <!-- US #2: Physiotherapist Remote Thresholds -->
     <div class="card">
@@ -259,6 +266,45 @@
     let currentAngleThresh = 45.0;
     let lastLiveData = null;
 
+    // Live Chart.js setup
+    const angleChart = new Chart(document.getElementById("angleChart"), {
+      type: "line",
+      data: {
+        labels: [],
+        datasets: [
+          {
+            label: "Knee Flexion Angle (°)",
+            data: [],
+            borderColor: "#2563eb",
+            backgroundColor: "rgba(37, 99, 235, 0.12)",
+            borderWidth: 2,
+            tension: 0.25,
+            fill: true
+          },
+          {
+            label: "Safe Angle Limit (°)",
+            data: [],
+            borderColor: "#dc2626",
+            borderWidth: 2,
+            borderDash: [6, 6],
+            pointRadius: 0,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        animation: false,
+        scales: {
+          y: {
+            min: 0,
+            max: 110,
+            title: { display: true, text: "Degrees (°)" }
+          }
+        }
+      }
+    });
+
     function renderLiveTelemetry(d) {
       if (!d) return;
 
@@ -300,10 +346,22 @@
 
       lastLiveData = d;
       lastPacketLocalMs = Date.now();
-      document.getElementById("lastUpdateLabel").textContent =
-        `Last update: ${new Date().toLocaleTimeString()}`;
+      const timeLabel = new Date().toLocaleTimeString();
+      document.getElementById("lastUpdateLabel").textContent = `Last update: ${timeLabel}`;
 
       renderLiveTelemetry(d);
+
+      // Append sample to rolling 30-point chart
+      angleChart.data.labels.push(timeLabel);
+      angleChart.data.datasets[0].data.push(Number(d.angle_deg));
+      angleChart.data.datasets[1].data.push(currentAngleThresh);
+
+      if (angleChart.data.labels.length > 30) {
+        angleChart.data.labels.shift();
+        angleChart.data.datasets[0].data.shift();
+        angleChart.data.datasets[1].data.shift();
+      }
+      angleChart.update();
     });
 
     // Heartbeat freshness check for US #3 Readiness indicator
