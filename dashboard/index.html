@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kneetwork — Clinical &amp; Patient POC Dashboard</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b91c1c;
+      --warn-bg: #fee2e2;
+      --primary: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h1 { font-size: 1.4rem; margin: 0; }
+    .badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--muted);
+    }
+    .badge.ready { background: var(--ok-bg); color: var(--ok); }
+    .badge.alert { background: var(--warn-bg); color: var(--warn); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+    .card h2 {
+      font-size: 1rem;
+      margin: 0 0 0.75rem 0;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .metric-val { font-size: 2rem; font-weight: 800; }
+    .metric-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    .status-ok { color: var(--ok); }
+    .status-warn { color: var(--warn); }
+
+    .banner {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+    .banner.show {
+      display: block;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #fca5a5;
+    }
+
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 0.6rem 0 0.25rem; }
+    input[type="number"] {
+      width: 100%;
+      max-width: 180px;
+      padding: 0.45rem;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .checkbox-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-weight: 600; }
+    button {
+      padding: 0.5rem 0.95rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      margin-top: 0.85rem;
+    }
+    button.secondary { background: #475569; }
+    button.danger { background: #dc2626; }
+    button.ghost { background: #e2e8f0; color: #0f172a; }
+
+    .sim-bar {
+      background: #eff6ff;
+      border: 1px dashed #60a5fa;
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .sim-actions button { margin-top: 0.4rem; }
+
+    .freq-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .pill {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 0.55rem 0.4rem; text-align: left; }
+    th { color: var(--muted); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Kneetwork — Rehabilitation Monitoring Dashboard</h1>
+      <div class="metric-sub">POC Infrastructure: Real-Time Telemetry, Remote Thresholds &amp; Violation History</div>
+    </div>
+    <!-- US #3: Readiness Check -->
+    <div id="readinessBadge" class="badge">DEVICE: WAITING FOR STREAM</div>
+  </header>
+
+  <!-- US #1 & US #5: Immediate In-Session Alert Banner -->
+  <div id="alertBanner" class="banner"></div>
+
+  <!-- No-Hardware Testing Panel -->
+  <div class="sim-bar">
+    <strong>No-Hardware Test Simulator</strong>
+    <span class="metric-sub">(Test Firebase &amp; Dashboard before connecting ESP32)</span>
+    <div class="sim-actions">
+      <button type="button" class="secondary" id="simNormalBtn">Simulate Normal Flexion (18°)</button>
+      <button type="button" class="danger" id="simWarnBtn">Simulate Unsafe Angle Violation (54°)</button>
+      <button type="button" class="ghost" id="clearLogsBtn">Clear Violation Logs</button>
+    </div>
+  </div>
+
+  <!-- Live Telemetry Cards (US #1, US #3, US #5) -->
+  <div class="grid-3">
+    <div class="card">
+      <h2>Knee Flexion Angle</h2>
+      <div id="angleVal" class="metric-val">-- °</div>
+      <div id="angleThreshLabel" class="metric-sub">Safe limit: ≤ 45.0°</div>
+    </div>
+    <div class="card">
+      <h2>Stretch Sensor (Filtered)</h2>
+      <div id="stretchVal" class="metric-val">-- ADC</div>
+      <div id="stretchDiffLabel" class="metric-sub">Deviation: -- ADC</div>
+    </div>
+    <div class="card">
+      <h2>Movement Status</h2>
+      <div id="statusVal" class="metric-val status-ok">IDLE</div>
+      <div id="lastUpdateLabel" class="metric-sub">No packet received yet</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- US #2: Physiotherapist Remote Thresholds -->
+    <div class="card">
+      <h2>Physiotherapist Remote Settings (US #2)</h2>
+      <label for="angleThreshInput">Max Safe Knee Angle (°)</label>
+      <input type="number" id="angleThreshInput" value="45" min="5" max="140" step="1" />
+
+      <label for="stretchThreshInput">Max Stretch Deviation (ADC)</label>
+      <input type="number" id="stretchThreshInput" value="250" min="50" max="1500" step="10" />
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="manualAlertInput" />
+        <label for="manualAlertInput" style="margin:0;">Trigger Remote Audio/Haptic Cue (US #5)</label>
+      </div>
+
+      <button type="button" id="saveConfigBtn">Push Settings to Brace</button>
+      <span id="saveFeedback" class="metric-sub" style="margin-left:0.6rem; color:#15803d; font-weight:600;"></span>
+    </div>
+
+    <!-- US #6: Session Violations Summary -->
+    <div class="card">
+      <h2>Violation Frequency Summary (US #6)</h2>
+      <div class="freq-row">
+        <div class="pill">Total Breaches: <span id="totalCount">0</span></div>
+        <div class="pill">Angle Breaches: <span id="angleCount">0</span></div>
+        <div class="pill">Stretch Breaches: <span id="stretchCount">0</span></div>
+      </div>
+      <div class="metric-sub">
+        Every threshold violation is persisted to Firebase Realtime Database with a server timestamp for compliance review.
+      </div>
+    </div>
+  </div>
+
+  <!-- US #6: Timestamped Violations History -->
+  <div class="card">
+    <h2>Timestamped Session Violations Log (Last 10 Events)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Angle (°)</th>
+          <th>Stretch (ADC)</th>
+          <th>Violation Type</th>
+        </tr>
+      </thead>
+      <tbody id="logsBody">
+        <tr><td colspan="4" class="metric-sub">No violations recorded yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getDatabase, ref, onValue, set, push, update, remove, query, limitToLast, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+    // PASTE YOUR FIREBASE WEB APP CONFIG HERE:
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR-PROJECT-ID.firebaseapp.com",
+      databaseURL: "https://YOUR-PROJECT-ID-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "YOUR-PROJECT-ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let lastPacketLocalMs = 0;
+    let currentAngleThresh = 45.0;
+
+    // 1. Live telemetry listener (/live)
+    onValue(ref(db, "live"), (snapshot) => {
+      const d = snapshot.val();
+      if (!d) return;
+
+      lastPacketLocalMs = Date.now();
+      document.getElementById("angleVal").textContent = `${Number(d.angle_deg).toFixed(1)} °`;
+      document.getElementById("stretchVal").textContent = `${d.stretch_adc} ADC`;
+      document.getElementById("stretchDiffLabel").textContent =
+        `Deviation: ${d.stretch_diff !== undefined ? Number(d.stretch_diff).toFixed(0) : "--"} ADC`;
+      document.getElementById("lastUpdateLabel").textContent =
+        `Last update: ${new Date().toLocaleTimeString()}`;
+
+      const statusEl = document.getElementById("statusVal");
+      const bannerEl = document.getElementById("alertBanner");
+      const badgeEl  = document.getElementById("readinessBadge");
+
+      if (d.warning_active) {
+        statusEl.textContent = `UNSAFE (${d.warning_reason})`;
+        statusEl.className = "metric-val status-warn";
+        bannerEl.textContent = `MOVEMENT ALERT: ${d.warning_reason} exceeded prescribed threshold!`;
+        bannerEl.className = "banner show";
+      } else {
+        statusEl.textContent = "SAFE RANGE";
+        statusEl.className = "metric-val status-ok";
+        bannerEl.className = "banner";
+      }
+
+      if (d.ready) {
+        badgeEl.textContent = "DEVICE: CALIBRATED & READY";
+        badgeEl.className = "badge ready";
+      }
+    });
+
+    // Heartbeat freshness check for US #3 Readiness indicator
+    setInterval(() => {
+      if (lastPacketLocalMs > 0 && Date.now() - lastPacketLocalMs > 4000) {
+        const badgeEl = document.getElementById("readinessBadge");
+        badgeEl.textContent = "DEVICE: STREAM PAUSED (>4s)";
+        badgeEl.className = "badge alert";
+      }
+    }, 1000);
+
+    // 2. Remote configuration listener (/config)
+    onValue(ref(db, "config"), (snapshot) => {
+      const c = snapshot.val();
+      if (!c) return;
+      if (c.angle_threshold !== undefined) {
+        currentAngleThresh = Number(c.angle_threshold);
+        document.getElementById("angleThreshInput").value = currentAngleThresh;
+        document.getElementById("angleThreshLabel").textContent = `Safe limit: ≤ ${currentAngleThresh.toFixed(1)}°`;
+      }
+      if (c.stretch_threshold !== undefined) {
+        document.getElementById("stretchThreshInput").value = c.stretch_threshold;
+      }
+      if (c.manual_alert !== undefined) {
+        document.getElementById("manualAlertInput").checked = Boolean(c.manual_alert);
+      }
+    });
+
+    // 3. Push Physiotherapist threshold changes to Firebase (/config)
+    document.getElementById("saveConfigBtn").addEventListener("click", async () => {
+      const angleThresh = parseFloat(document.getElementById("angleThreshInput").value);
+      const stretchThresh = parseInt(document.getElementById("stretchThreshInput").value, 10);
+      const manualAlert = document.getElementById("manualAlertInput").checked;
+
+      await update(ref(db, "config"), {
+        angle_threshold: angleThresh,
+        stretch_threshold: stretchThresh,
+        manual_alert: manualAlert
+      });
+
+      const fb = document.getElementById("saveFeedback");
+      fb.textContent = "Saved to Firebase!";
+      setTimeout(() => { fb.textContent = ""; }, 2000);
+    });
+
+    // 4. Timestamped Violation Logs & Frequency Counter (/logs)
+    onValue(query(ref(db, "logs"), limitToLast(25)), (snapshot) => {
+      const tbody = document.getElementById("logsBody");
+      const entries = [];
+      let total = 0, angleCount = 0, stretchCount = 0;
+
+      snapshot.forEach((child) => {
+        const val = child.val();
+        total++;
+        if (String(val.reason).includes("ANGLE")) angleCount++;
+        if (String(val.reason).includes("STRETCH")) stretchCount++;
+        entries.push(val);
+      });
+
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("angleCount").textContent = angleCount;
+      document.getElementById("stretchCount").textContent = stretchCount;
+
+      if (entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="metric-sub">No violations recorded yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = "";
+      entries.slice(-10).reverse().forEach((v) => {
+        const timeStr = v.created_at ? new Date(v.created_at).toLocaleTimeString() : "Just now";
+        const row = `<tr>
+          <td>${timeStr}</td>
+          <td>${Number(v.angle_deg).toFixed(1)}°</td>
+          <td>${v.stretch_adc}</td>
+          <td><strong>${v.reason}</strong></td>
+        </tr>`;
+        tbody.insertAdjacentHTML("beforeend", row);
+      });
+    });
+
+    // 5. No-Hardware Simulator Handlers
+    document.getElementById("simNormalBtn").addEventListener("click", async () => {
+      await set(ref(db, "live"), {
+        ready: true,
+        angle_deg: 18.4,
+        stretch_adc: 2180,
+        stretch_diff: 42,
+        warning_active: false,
+        warning_reason: "NONE",
+        uptime_ms: performance.now() | 0
+      });
+    });
+
+    document.getElementById("simWarnBtn").addEventListener("click", async () => {
+      const simAngle = Math.max(54.0, currentAngleThresh + 8.0);
+      await set(ref(db, "live"), {
+        ready: true,
+        angle_deg: simAngle,
+        stretch_adc: 1920,
+        stretch_diff: 295,
+        warning_active: true,
+        warning_reason: "ANGLE+STRETCH",
+        uptime_ms: performance.now() | 0
+      });
+      await push(ref(db, "logs"), {
+        created_at: serverTimestamp(),
+        angle_deg: simAngle,
+        stretch_adc: 1920,
+        reason: "ANGLE+STRETCH"
+      });
+    });
+
+    document.getElementById("clearLogsBtn").addEventListener("click", async () => {
+      await remove(ref(db, "logs"));
+    });
+  </script>
+</body>
+</html>
