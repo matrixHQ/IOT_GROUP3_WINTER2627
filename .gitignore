@@ -1,0 +1,5 @@
+# do not commit to public repo
+dashboard/config.js
+firmware/Kneetwork_POC/secrets.h
+config.js
+secrets.h
