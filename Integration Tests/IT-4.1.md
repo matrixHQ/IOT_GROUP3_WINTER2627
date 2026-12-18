@@ -1,15 +1,16 @@
+#include <Arduino.h>
 #include <math.h>
 
-// GPIO pins
+// GPIO pins — updated according to the Kneetwork wiring guide
 const int STRETCH_PIN = 34;
-const int VIBRATION_PIN = 25;
+const int VIBRATION_PIN = 33; // GPIO 25 is reserved for the I2S speaker
 
 // Test configuration
 const int NUM_SAMPLES = 20;
 const int NUM_PHASES = 7;
 
 const unsigned long PHASE_DURATION = 10000;
-const unsigned long TEST_DURATION = 70000;
+const unsigned long TEST_DURATION = NUM_PHASES * PHASE_DURATION;
 const unsigned long SAMPLE_INTERVAL = 100;
 
 unsigned long testStart;
@@ -88,7 +89,7 @@ void printStats(Statistics &s) {
   double variance =
       s.squaredSum / s.count - mean * mean;
 
-  double sd = sqrt(max(0.0, variance));
+  double sd = sqrt(fmax(0.0, variance));
 
   Serial.print("Samples: ");
   Serial.println(s.count);
@@ -158,7 +159,7 @@ void printFinalResults() {
 
   // Compare initial and final OFF phases
   double initialMean = getMean(phaseStats[0]);
-  double finalMean = getMean(phaseStats[6]);
+  double finalMean = getMean(phaseStats[NUM_PHASES - 1]);
 
   Serial.print("Initial OFF mean: ");
   Serial.println(initialMean, 2);
