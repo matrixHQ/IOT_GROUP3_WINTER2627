@@ -8,23 +8,25 @@ Adafruit_BNO055 bno28(55, 0x28);
 Adafruit_BNO055 bno29(55, 0x29);
 Adafruit_BNO055* bno = nullptr;
 
-// GPIO pins
+// GPIO pins according to the new wiring guide
+const int SDA_PIN = 21;
+const int SCL_PIN = 22;
 const int STRETCH_PIN = 34;
-const int VIBRATION_PIN = 25;
+const int VIBRATION_PIN = 33;
 
 // Angle thresholds
 const float WARNING_ANGLE = 30.0;
 const float SAFE_ANGLE = 25.0;
 
-// Stretch sensor thresholds and tolerance
-const int STRETCH_THRESHOLD = 1900;
+// Stretch thresholds for the reversed voltage divider
+const int STRETCH_THRESHOLD = 2195;
 const int STRETCH_TOLERANCE = 150;
 
 const int STRETCH_WARNING =
-    STRETCH_THRESHOLD - STRETCH_TOLERANCE;
+    STRETCH_THRESHOLD + STRETCH_TOLERANCE;
 
 const int STRETCH_SAFE =
-    STRETCH_THRESHOLD + STRETCH_TOLERANCE;
+    STRETCH_THRESHOLD - STRETCH_TOLERANCE;
 
 // Number of samples for noise reduction
 const int NUM_SAMPLES = 20;
@@ -35,6 +37,8 @@ bool overStretch = false;
 bool vibrating = false;
 
 imu::Quaternion initialOrientation;
+
+unsigned long testStartTime;
 
 // Read and average stretch sensor measurements
 int readStretchSensor() {
@@ -54,21 +58,23 @@ void setup() {
   pinMode(STRETCH_PIN, INPUT);
   pinMode(VIBRATION_PIN, OUTPUT);
 
+  analogReadResolution(12);
+
   digitalWrite(VIBRATION_PIN, LOW);
 
-  Wire.begin(21, 22);
+  Wire.begin(SDA_PIN, SCL_PIN);
   Wire.setClock(100000);
 
   delay(1000);
 
   // Automatically detect BNO055 address
-  if (bno28.begin()) {
-    bno = &bno28;
-    Serial.println("BNO055 detected at 0x28");
-  }
-  else if (bno29.begin()) {
+  if (bno29.begin()) {
     bno = &bno29;
     Serial.println("BNO055 detected at 0x29");
+  }
+  else if (bno28.begin()) {
+    bno = &bno28;
+    Serial.println("BNO055 detected at 0x28");
   }
   else {
     while (true) {
@@ -77,19 +83,22 @@ void setup() {
     }
   }
 
-  Serial.println("Keep both sensors stationary...");
-  delay(5000);
+  Serial.println("Keep both sensors stationary for 6 seconds...");
+  delay(6000);
 
   // Save initial orientation
   initialOrientation = bno->getQuat();
 
-  Serial.println("IT-03 Started");
+  Serial.println("===== SYSTEM READY =====");
+  Serial.println("===== IT-03 STARTED =====");
 
   Serial.print("Stretch warning threshold: ");
   Serial.println(STRETCH_WARNING);
 
   Serial.print("Stretch safe threshold: ");
   Serial.println(STRETCH_SAFE);
+
+  testStartTime = millis();
 }
 
 void loop() {
@@ -145,11 +154,12 @@ void loop() {
     }
   }
 
-  // Stretch warning with tolerance and hysteresis
-  if (stretch <= STRETCH_WARNING) {
+  // Updated stretch warning logic
+  // for the reversed voltage divider
+  if (stretch >= STRETCH_WARNING) {
     overStretch = true;
   }
-  else if (stretch >= STRETCH_SAFE) {
+  else if (stretch <= STRETCH_SAFE) {
     overStretch = false;
   }
 
@@ -163,7 +173,7 @@ void loop() {
 
   // Print test results
   Serial.print("Time_ms:");
-  Serial.print(millis());
+  Serial.print(millis() - testStartTime);
 
   Serial.print("\tX:");
   Serial.print(event.orientation.x);
