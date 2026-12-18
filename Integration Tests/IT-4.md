@@ -5,9 +5,11 @@
 
 Adafruit_BNO055 bno(55, 0x29);
 
-// GPIO pins
+// GPIO pins according to the new wiring guide
+const int SDA_PIN = 21;
+const int SCL_PIN = 22;
 const int STRETCH_PIN = 34;
-const int VIBRATION_PIN = 25;
+const int VIBRATION_PIN = 33;
 
 // Test configuration
 const int NUM_SAMPLES = 20;
@@ -178,9 +180,11 @@ void setup() {
   pinMode(STRETCH_PIN, INPUT);
   pinMode(VIBRATION_PIN, OUTPUT);
 
+  analogReadResolution(12);
+
   digitalWrite(VIBRATION_PIN, LOW);
 
-  Wire.begin(21, 22);
+  Wire.begin(SDA_PIN, SCL_PIN);
   Wire.setClock(100000);
 
   delay(1000);
@@ -193,13 +197,14 @@ void setup() {
   }
 
   Serial.println("BNO055 detected at 0x29");
-  Serial.println("Keep both sensors stationary!");
+  Serial.println("Keep both sensors stationary for 6 seconds!");
 
-  delay(5000);
+  delay(6000);
 
   initialOrientation = bno.getQuat();
 
-  Serial.println("IT-04 Started");
+  Serial.println("===== SYSTEM READY =====");
+  Serial.println("===== IT-04 STARTED =====");
 
   testStart = millis();
 }
