@@ -11,14 +11,14 @@
 #define SDA_PIN 21
 #define SCL_PIN 22
 
-// Warning outputs
-#define VIBRATION_PIN 25
-#define LED_PIN 23
+// Updated warning output pins
+#define VIBRATION_PIN 33
+#define LED_PIN 32
 
-// Audio pins
+// Updated audio pins
 #define I2S_BCLK 26
 #define I2S_LRC 27
-#define I2S_DIN 33
+#define I2S_DIN 25
 
 #define SAMPLE_RATE 32000
 #define BUFFER_SIZE 256
@@ -82,6 +82,7 @@ int readStretch() {
     delayMicroseconds(500);
   }
 
+  // Median filter
   for (int i = 0; i < 8; i++) {
     for (int j = i + 1; j < 9; j++) {
       if (values[j] < values[i]) {
@@ -118,8 +119,10 @@ float calculateAngle(imu::Quaternion q) {
     + q.y() * q.y()
     + q.z() * q.z());
 
-  if (norm1 < 0.001 || norm2 < 0.001)
+  if (!isfinite(norm1) || !isfinite(norm2) ||
+      norm1 < 0.001 || norm2 < 0.001) {
     return -1;
+  }
 
   dot = fabs(dot / (norm1 * norm2));
 
@@ -239,8 +242,11 @@ void setup() {
   digitalWrite(LED_PIN, LOW);
 
   analogReadResolution(12);
-  Wire.begin(SDA_PIN, SCL_PIN);
 
+  Wire.begin(SDA_PIN, SCL_PIN);
+  Wire.setClock(100000);
+
+  // Automatically detect BNO055 address
   if (bno29.begin()) {
     bno = &bno29;
     Serial.println("[PASS] BNO055 at 0x29");
@@ -251,11 +257,13 @@ void setup() {
   }
   else {
     Serial.println("[FAIL] BNO055 not detected");
+
     while (true) delay(1000);
   }
 
   setupAudio();
 
+  // Run audio independently on Core 0
   BaseType_t taskResult = xTaskCreatePinnedToCore(
     audioTask,
     "AudioTask",
@@ -268,16 +276,18 @@ void setup() {
 
   if (taskResult != pdPASS) {
     Serial.println("[FAIL] Audio task creation");
+
     while (true) delay(1000);
   }
 
   Serial.println("Keep both sensors stationary.");
-  Serial.println("Calibrating...");
+  Serial.println("Calibrating for approximately 6 seconds...");
 
   delay(3000);
 
   initialOrientation = bno->getQuat();
 
+  // Collect stretch baseline measurements
   for (int i = 0; i < 30; i++) {
     baselineStretch += readStretch();
     delay(100);
@@ -289,9 +299,15 @@ void setup() {
   Serial.print("Baseline stretch: ");
   Serial.println(baselineStretch);
 
-  Serial.print("Stretch warning below: ");
+  // Updated thresholds for reversed voltage divider
+  Serial.print("Stretch warning above: ");
   Serial.println(
-    baselineStretch - STRETCH_THRESHOLD
+    baselineStretch + STRETCH_THRESHOLD
+  );
+
+  Serial.print("Stretch release below: ");
+  Serial.println(
+    baselineStretch + STRETCH_RELEASE
   );
 
   Serial.println("[PASS] Calibration completed");
@@ -311,6 +327,7 @@ void setup() {
 
   delay(1000);
 
+  Serial.println("===== SYSTEM READY =====");
   Serial.println("===== TEST READY =====");
 }
 
@@ -330,13 +347,17 @@ void loop() {
   if (interval > maxIntervalMs)
     maxIntervalMs = interval;
 
+  // Read IMU
   imu::Quaternion q = bno->getQuat();
+
   float angle = calculateAngle(q);
 
+  // Read stretch sensor
   int rawStretch = readStretch();
 
-  if (angle < 0 || rawStretch == 0 ||
-      rawStretch == 4095) {
+  // Validate sensor readings
+  if (!isfinite(angle) || angle < 0 ||
+      rawStretch == 0 || rawStretch == 4095) {
 
     digitalWrite(VIBRATION_PIN, LOW);
     digitalWrite(LED_PIN, LOW);
@@ -348,37 +369,48 @@ void loop() {
     return;
   }
 
+  // Exponential smoothing
   filteredStretch =
     0.3 * rawStretch + 0.7 * filteredStretch;
 
+  // Updated for the reversed voltage divider
   float stretchDifference =
-    baselineStretch - filteredStretch;
+    filteredStretch - baselineStretch;
 
   // IMU hysteresis
   if (angle >= ANGLE_THRESHOLD)
     angleWarning = true;
+
   else if (angle <= ANGLE_RELEASE)
     angleWarning = false;
 
   // Stretch hysteresis
   if (stretchDifference >= STRETCH_THRESHOLD)
     stretchWarning = true;
+
   else if (stretchDifference <= STRETCH_RELEASE)
     stretchWarning = false;
 
   // Combined warning decision
   bool warning = angleWarning || stretchWarning;
 
+  // Activate all warning outputs
   digitalWrite(VIBRATION_PIN, warning ? HIGH : LOW);
   digitalWrite(LED_PIN, warning ? HIGH : LOW);
+
   audioEnabled.store(warning);
 
+  // Measure processing time
   unsigned long processingUs = micros() - startUs;
 
   if (processingUs > maxProcessingUs)
     maxProcessingUs = processingUs;
 
   sampleCount++;
+
+  // --------------------------------
+  // Print measurements
+  // --------------------------------
 
   Serial.print("Sample: ");
   Serial.print(sampleCount);
@@ -418,7 +450,10 @@ void loop() {
   Serial.print(interval);
   Serial.println(" ms");
 
+  // --------------------------------
   // Periodic performance summary
+  // --------------------------------
+
   if (sampleCount % 100 == 0) {
     Serial.println("===== PERFORMANCE SUMMARY =====");
 
@@ -439,6 +474,7 @@ void loop() {
     Serial.println("===============================");
   }
 
+  // Maintain approximately 100 ms sampling interval
   unsigned long elapsed = millis() - startMs;
 
   if (elapsed < 100)
