@@ -5,13 +5,15 @@
 #include <driver/i2s.h>
 #include <math.h>
 
+// GPIO pins according to the new wiring guide
 #define STRETCH_PIN 34
 #define SDA_PIN 21
 #define SCL_PIN 22
 
+// Updated MAX98357A connections
 #define I2S_BCLK 26
 #define I2S_LRC  27
-#define I2S_DIN  33
+#define I2S_DIN  25
 
 #define SAMPLE_RATE 32000
 #define BUFFER_SIZE 256
@@ -50,6 +52,7 @@ struct Statistics {
 
   double stddev() {
     if (!count) return 0;
+
     return sqrt(fmax(0,
       sumSquared / count - mean() * mean()));
   }
@@ -62,6 +65,7 @@ void checkError(esp_err_t result) {
   if (result != ESP_OK) {
     Serial.print("[FAIL] ");
     Serial.println(esp_err_to_name(result));
+
     while (true) delay(1000);
   }
 }
@@ -128,6 +132,7 @@ void updateAudio(bool enabled) {
 
   if (bytesWritten != sizeof(audioBuffer)) {
     Serial.println("[FAIL] Incomplete audio data");
+
     while (true) delay(1000);
   }
 }
@@ -153,35 +158,47 @@ void setup() {
   delay(1000);
 
   Wire.begin(SDA_PIN, SCL_PIN);
+  Wire.setClock(100000);
+
   pinMode(STRETCH_PIN, INPUT);
   analogReadResolution(12);
 
-  Serial.println("===== IT-5 START =====");
-
-  if (bno28.begin()) {
-    bno = &bno28;
-    Serial.println("[PASS] BNO055 at 0x28");
-  }
-  else if (bno29.begin()) {
+  if (bno29.begin()) {
     bno = &bno29;
     Serial.println("[PASS] BNO055 at 0x29");
   }
+  else if (bno28.begin()) {
+    bno = &bno28;
+    Serial.println("[PASS] BNO055 at 0x28");
+  }
   else {
     Serial.println("[FAIL] BNO055 not detected");
+
     while (true) delay(1000);
   }
 
   setupAudio();
 
-  Serial.println("Keep both sensors stationary");
-  delay(2000);
+  Serial.println("Keep both sensors stationary for 6 seconds");
+
+  // Maintain silent audio during initialization
+  unsigned long calibrationStart = millis();
+
+  while (millis() - calibrationStart < 6000) {
+    updateAudio(false);
+  }
+
+  Serial.println("===== SYSTEM READY =====");
+  Serial.println("===== IT-5 START =====");
 
   testStart = millis();
+  lastSample = testStart;
 }
 
 void loop() {
   unsigned long elapsed = millis() - testStart;
 
+  // Finish after 40 seconds
   if (elapsed >= 40000) {
     i2s_zero_dma_buffer(I2S_NUM_0);
     i2s_stop(I2S_NUM_0);
