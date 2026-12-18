@@ -3,9 +3,10 @@
 #include <Adafruit_BNO055.h>
 #include <math.h>
 
+// GPIO pins according to the new wiring guide
 #define STRETCH_PIN 34
-#define VIBRATION_PIN 25
-#define LED_PIN 23
+#define VIBRATION_PIN 33
+#define LED_PIN 32
 
 #define SDA_PIN 21
 #define SCL_PIN 22
@@ -70,8 +71,11 @@ float calculateAngle(imu::Quaternion q) {
     + q.y() * q.y()
     + q.z() * q.z());
 
-  if (norm1 < 0.001 || norm2 < 0.001)
+  // Validate quaternion readings
+  if (!isfinite(norm1) || !isfinite(norm2) ||
+      norm1 < 0.001 || norm2 < 0.001) {
     return -1;
+  }
 
   dot = fabs(dot / (norm1 * norm2));
 
@@ -92,7 +96,9 @@ void setup() {
   digitalWrite(LED_PIN, LOW);
 
   analogReadResolution(12);
+
   Wire.begin(SDA_PIN, SCL_PIN);
+  Wire.setClock(100000);
 
   Serial.println("===== IT-6 START =====");
 
@@ -106,15 +112,18 @@ void setup() {
   }
   else {
     Serial.println("[FAIL] BNO055 not detected");
+
     while (true) delay(1000);
   }
 
   Serial.println("Keep both sensors stationary.");
-  Serial.println("Calibrating...");
+  Serial.println("Calibrating for approximately 6 seconds...");
+
   delay(3000);
 
   initialOrientation = bno->getQuat();
 
+  // Collect baseline measurements
   for (int i = 0; i < 30; i++) {
     baselineStretch += readStretch();
     delay(100);
@@ -126,11 +135,15 @@ void setup() {
   Serial.print("Baseline stretch: ");
   Serial.println(baselineStretch);
 
-  Serial.print("Stretch warning below: ");
-  Serial.println(baselineStretch - STRETCH_THRESHOLD);
+  // Updated thresholds for reversed voltage divider
+  Serial.print("Stretch warning above: ");
+  Serial.println(baselineStretch + STRETCH_THRESHOLD);
+
+  Serial.print("Stretch release below: ");
+  Serial.println(baselineStretch + STRETCH_RELEASE);
 
   Serial.println("[PASS] Calibration completed");
-  Serial.println("===== TEST READY =====");
+  Serial.println("===== SYSTEM READY =====");
 }
 
 void loop() {
@@ -141,23 +154,26 @@ void loop() {
 
   int rawStretch = readStretch();
 
-  // Exponential smoothing
-  filteredStretch =
-      0.3 * rawStretch + 0.7 * filteredStretch;
-
-  float stretchDifference =
-      baselineStretch - filteredStretch;
-
-  if (angle < 0 || rawStretch == 0 ||
-      rawStretch == 4095) {
+  // Validate readings before filtering
+  if (!isfinite(angle) || angle < 0 ||
+      rawStretch == 0 || rawStretch == 4095) {
 
     digitalWrite(VIBRATION_PIN, LOW);
     digitalWrite(LED_PIN, LOW);
 
     Serial.println("[FAIL] Invalid sensor reading");
+
     delay(100);
     return;
   }
+
+  // Exponential smoothing
+  filteredStretch =
+      0.3 * rawStretch + 0.7 * filteredStretch;
+
+  // Updated for the reversed stretch voltage divider
+  float stretchDifference =
+      filteredStretch - baselineStretch;
 
   // Angle warning with hysteresis
   if (angle >= ANGLE_THRESHOLD) {
