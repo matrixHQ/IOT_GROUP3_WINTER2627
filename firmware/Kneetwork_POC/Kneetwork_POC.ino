@@ -34,8 +34,22 @@
 #define DEFAULT_ANGLE_THRESHOLD   45.0f
 #define ANGLE_HYSTERESIS          5.0f
 
-#define DEFAULT_STRETCH_THRESHOLD 250.0f
-#define STRETCH_HYSTERESIS        100.0f
+// STRETCH FIX (Dec 20): lower threshold, release close to it
+#define DEFAULT_STRETCH_THRESHOLD 80.0f    // v2: was 100 (v1), 250 (original)
+#define STRETCH_HYSTERESIS        20.0f    // was 100; warning clears 20 below threshold
+
+// STRETCH FIX: warn only if the stretch lasts and the knee is really bent
+#define STRETCH_MIN_ANGLE  15.0f   // IMU angle must be at least this (degrees)
+#define STRETCH_REQUIRE_ANGLE true // v2: set to false for bench tests (cord stretched by hand, IMU flat)
+#define STRETCH_HOLD_MS    300     // condition must hold this long (ms)
+
+// STRETCH FIX: auto re-zero when the knee is straight and still
+#define REZERO_MAX_ANGLE   10.0f   // "straight" = angle below this
+#define REZERO_MAX_MOVE    0.5f    // "still" = angle changed less than this since last sample
+#define REZERO_RATE        0.01f   // move baseline 1% toward current value per sample
+
+// STRETCH FIX: smoothing = average of the last N readings
+#define SMOOTH_N           4       // v2: was 8, so short stretches are not averaged away
 
 // Distinct Audio Modes (US #3 & US #13)
 #define AUDIO_OFF         0
@@ -53,6 +67,13 @@ imu::Quaternion initialOrientation;
 
 float baselineStretch = 0;
 float filteredStretch = 0;
+
+// STRETCH FIX state
+int   smoothBuf[SMOOTH_N];
+int   smoothIdx = 0;
+long  smoothSum = 0;
+unsigned long stretchOverSince = 0;   // when the warn condition started (0 = not active)
+float previousAngle = 0;
 
 bool angleWarning = false;
 bool stretchWarning = false;
@@ -467,6 +488,10 @@ void setup() {
   baselineStretch /= 30.0f;
   filteredStretch = baselineStretch;
 
+  // STRETCH FIX: fill the smoothing buffer with the baseline
+  for (int i = 0; i < SMOOTH_N; i++) smoothBuf[i] = (int)baselineStretch;
+  smoothSum = (long)baselineStretch * SMOOTH_N;
+
   Serial.print("Baseline stretch: ");
   Serial.println(baselineStretch);
   Serial.println("[PASS] Calibration completed");
@@ -514,7 +539,13 @@ void loop() {
     return;
   }
 
-  filteredStretch = 0.3f * rawStretch + 0.7f * filteredStretch;
+  // STRETCH FIX: smoothing (moving average of the last SMOOTH_N readings)
+  smoothSum -= smoothBuf[smoothIdx];
+  smoothBuf[smoothIdx] = rawStretch;
+  smoothSum += rawStretch;
+  smoothIdx = (smoothIdx + 1) % SMOOTH_N;
+  filteredStretch = (float)smoothSum / SMOOTH_N;
+
   // Pull-up 10 kOhm to 3V3 + flex sensor to GND: stretching increases ADC reading
   float stretchDifference = filteredStretch - baselineStretch;
 
@@ -538,11 +569,29 @@ void loop() {
   else if (angle <= activeAngleRelease)
     angleWarning = false;
 
-  // Stretch hysteresis
-  if (stretchDifference >= activeStretchThresh)
-    stretchWarning = true;
-  else if (stretchDifference <= activeStretchRelease)
+  // STRETCH FIX: threshold + 300 ms duration + IMU angle agreement
+  bool angleOk = !STRETCH_REQUIRE_ANGLE || (angle >= STRETCH_MIN_ANGLE);
+  bool stretchCondition = (stretchDifference >= activeStretchThresh) && angleOk;
+
+  if (stretchCondition) {
+    if (stretchOverSince == 0) stretchOverSince = millis();
+    if (millis() - stretchOverSince >= STRETCH_HOLD_MS) stretchWarning = true;
+  } else {
+    stretchOverSince = 0;
+  }
+
+  // STRETCH FIX: release close to the threshold, or when the knee straightens
+  if (stretchDifference <= activeStretchRelease || (STRETCH_REQUIRE_ANGLE && angle < STRETCH_MIN_ANGLE - 5.0f))
     stretchWarning = false;
+
+  // STRETCH FIX: auto re-zero when the knee is straight and still
+  bool kneeStill = fabs(angle - previousAngle) < REZERO_MAX_MOVE;
+  // v2: do not re-zero while the cord is clearly stretched, or it "eats" the stretch
+  bool cordRelaxed = stretchDifference < activeStretchThresh * 0.5f;
+  if (angle < REZERO_MAX_ANGLE && kneeStill && !stretchWarning && cordRelaxed) {
+    baselineStretch += REZERO_RATE * (filteredStretch - baselineStretch);
+  }
+  previousAngle = angle;
 
   bool sensorWarning = angleWarning || stretchWarning;
   bool warning = sensorWarning || manualAlert;
@@ -604,6 +653,8 @@ void loop() {
   Serial.print(activeAngleThresh, 0);
   Serial.print("°) | StretchDiff: ");
   Serial.print(stretchDifference, 0);
+  Serial.print(" | Baseline: ");          // STRETCH FIX: show re-zero working
+  Serial.print(baselineStretch, 0);
   Serial.print(" | Status: ");
   Serial.print(warning ? reason : "OK");
   Serial.print(" | Proc: ");
