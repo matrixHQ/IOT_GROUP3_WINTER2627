@@ -179,6 +179,7 @@
       <h2>Stretch Sensor (Filtered)</h2>
       <div id="stretchVal" class="metric-val">-- ADC</div>
       <div id="stretchDiffLabel" class="metric-sub">Deviation: -- ADC</div>
+      <div id="stretchThreshLabel" class="metric-sub">Safe limit: ≤ 80 ADC</div>
     </div>
     <div class="card">
       <h2>Movement Status</h2>
@@ -193,6 +194,12 @@
     <canvas id="angleChart" height="90"></canvas>
   </div>
 
+  <!-- Real-Time Stretch Deviation vs. Threshold Graph -->
+  <div class="card" style="margin-bottom: 1.25rem;">
+    <h2>Real-Time Stretch Deviation vs. Safe Limit (Last 30 Samples)</h2>
+    <canvas id="stretchChart" height="90"></canvas>
+  </div>
+
   <div class="grid-2">
     <!-- US #2: Physiotherapist Remote Thresholds -->
     <div class="card">
@@ -201,7 +208,7 @@
       <input type="number" id="angleThreshInput" value="45" min="5" max="140" step="1" />
 
       <label for="stretchThreshInput">Max Stretch Deviation (ADC)</label>
-      <input type="number" id="stretchThreshInput" value="250" min="50" max="1500" step="10" />
+      <input type="number" id="stretchThreshInput" value="80" min="10" max="1500" step="10" />
 
       <div class="checkbox-row">
         <input type="checkbox" id="manualAlertInput" />
@@ -264,9 +271,11 @@
 
     let lastPacketLocalMs = 0;
     let currentAngleThresh = 45.0;
+    let currentStretchThresh = 80;
     let lastLiveData = null;
+    const stretchAdcHistory = [];
 
-    // Live Chart.js setup
+    // Live Angle Chart.js setup
     const angleChart = new Chart(document.getElementById("angleChart"), {
       type: "line",
       data: {
@@ -300,6 +309,60 @@
             min: 0,
             max: 110,
             title: { display: true, text: "Degrees (°)" }
+          }
+        }
+      }
+    });
+
+    // Live Stretch Deviation Chart.js setup
+    const stretchChart = new Chart(document.getElementById("stretchChart"), {
+      type: "line",
+      data: {
+        labels: [],
+        datasets: [
+          {
+            label: "Stretch Deviation (ADC)",
+            data: [],
+            borderColor: "#0d9488",
+            backgroundColor: "rgba(13, 148, 136, 0.12)",
+            borderWidth: 2,
+            tension: 0.25,
+            fill: true
+          },
+          {
+            label: "Safe Stretch Limit (ADC)",
+            data: [],
+            borderColor: "#dc2626",
+            borderWidth: 2,
+            borderDash: [6, 6],
+            pointRadius: 0,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        animation: false,
+        interaction: {
+          mode: "index",
+          intersect: false
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              afterBody: (items) => {
+                if (!items.length) return "";
+                const adc = stretchAdcHistory[items[0].dataIndex];
+                return adc !== undefined && adc !== null ? `Filtered ADC: ${adc}` : "";
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            suggestedMin: -20,
+            suggestedMax: 120,
+            title: { display: true, text: "Deviation from Baseline (ADC)" }
           }
         }
       }
@@ -351,7 +414,7 @@
 
       renderLiveTelemetry(d);
 
-      // Append sample to rolling 30-point chart
+      // Append sample to rolling 30-point angle chart
       angleChart.data.labels.push(timeLabel);
       angleChart.data.datasets[0].data.push(Number(d.angle_deg));
       angleChart.data.datasets[1].data.push(currentAngleThresh);
@@ -362,6 +425,21 @@
         angleChart.data.datasets[1].data.shift();
       }
       angleChart.update();
+
+      // Append sample to rolling 30-point stretch deviation chart
+      const stretchDiffVal = d.stretch_diff !== undefined ? Number(d.stretch_diff) : null;
+      stretchChart.data.labels.push(timeLabel);
+      stretchChart.data.datasets[0].data.push(stretchDiffVal);
+      stretchChart.data.datasets[1].data.push(currentStretchThresh);
+      stretchAdcHistory.push(d.stretch_adc);
+
+      if (stretchChart.data.labels.length > 30) {
+        stretchChart.data.labels.shift();
+        stretchChart.data.datasets[0].data.shift();
+        stretchChart.data.datasets[1].data.shift();
+        stretchAdcHistory.shift();
+      }
+      stretchChart.update();
     });
 
     // Heartbeat freshness check for US #3 Readiness indicator
@@ -383,7 +461,11 @@
         document.getElementById("angleThreshLabel").textContent = `Safe limit: ≤ ${currentAngleThresh.toFixed(1)}°`;
       }
       if (c.stretch_threshold !== undefined) {
-        document.getElementById("stretchThreshInput").value = c.stretch_threshold;
+        currentStretchThresh = Number(c.stretch_threshold);
+        document.getElementById("stretchThreshInput").value = currentStretchThresh;
+        document.getElementById("stretchThreshLabel").textContent = `Safe limit: ≤ ${currentStretchThresh.toFixed(0)} ADC`;
+        stretchChart.options.scales.y.suggestedMax = Math.max(120, Math.ceil(currentStretchThresh * 1.3));
+        stretchChart.update();
       }
       if (c.manual_alert !== undefined) {
         document.getElementById("manualAlertInput").checked = Boolean(c.manual_alert);
@@ -475,11 +557,14 @@
 
     document.getElementById("simWarnBtn").addEventListener("click", async () => {
       const simAngle = Math.max(54.0, currentAngleThresh + 8.0);
+      const simDiff = currentStretchThresh + 40;
+      const simStretchAdc = 2138 + simDiff; // consistent with normal baseline ~2138 & pull-up polarity
+
       await set(ref(db, "live"), {
         ready: true,
         angle_deg: simAngle,
-        stretch_adc: 1920,
-        stretch_diff: 295,
+        stretch_adc: simStretchAdc,
+        stretch_diff: simDiff,
         warning_active: true,
         warning_reason: "ANGLE+STRETCH",
         uptime_ms: performance.now() | 0
@@ -487,7 +572,7 @@
       await push(ref(db, "logs"), {
         created_at: serverTimestamp(),
         angle_deg: simAngle,
-        stretch_adc: 1920,
+        stretch_adc: simStretchAdc,
         reason: "ANGLE+STRETCH"
       });
     });
