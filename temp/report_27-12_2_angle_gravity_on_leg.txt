@@ -1,0 +1,550 @@
+27/12/2026
+Kneetwork, knee angle from gravity only
+Setup:  same placement, on the leg, knee bent to about 90 by eye (no protractor)
+Result: straight 0, bent about 80-105, back close to 0.
+        Last run: three bends in a row, 89 / 90 / 87.
+Note:   several restarts are manual, while finding the shin IMU's position.
+        This log also has many "No data" dropouts and one crash (Guru Meditation).
+----------------------------------------------------------------------
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 2 degrees
+Knee angle: 10 degrees
+Knee angle: 16 degrees
+Knee angle: 28 degrees
+Knee angle: 28 degrees
+Knee angle: 33 degrees
+Knee angle: 41 degrees
+Knee angle: 51 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 59 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 67 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 75 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 88 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 97 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 102 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 103 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 103 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 104 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 104 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 104 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 104 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 104 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 103 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 103 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 104 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 103 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 103 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 105 degrees | WARNING: ANGLE (limit 50)
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+===== KNEETWORK START =====
+[PASS] Audio initialized
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+..............
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 2 degrees
+Knee angle: 7 degrees
+Knee angle: 9 degrees
+Knee angle: 8 degrees
+Knee angle: 11 degrees
+Knee angle: 21 degrees
+Knee angle: 21 degrees
+Knee angle: 28 degrees
+Knee angle: 30 degrees
+Knee angle: 30 degrees
+Knee angle: 39 degrees
+Knee angle: 37 degrees
+Knee angle: 41 degrees
+Knee angle: 48 degrees
+Knee angle: 48 degrees
+Knee angle: 48 degrees
+Knee angle: 49 degrees
+Knee angle: 50 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 50 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 48 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 49 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 62 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 99 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 99 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 98 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 98 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 97 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 97 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 96 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 96 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 96 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 96 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 103 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 101 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 101 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 100 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 94 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 24 degrees
+Knee angle: 7 degrees
+Knee angle: 6 degrees
+Knee angle: 2 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+===== KNEETWORK START =====
+[PASS] Audio initialized
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 6 degrees
+Knee angle: 13 degrees
+Knee angle: 21 degrees
+Knee angle: 30 degrees
+Knee angle: 37 degrees
+Knee angle: 44 degrees
+[FAIL] No data from IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+Knee angle: 74 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 79 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 80 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 80 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Knee angle: 93 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 92 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 91 degrees | WARNING: ANGLE (limit 50)
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+===== KNEETWORK START =====
+[PASS] Audio initialized
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  1 register dump:
+PC      : 0x40193904  PS      : 0x00060833  A0      : 0x80193d2d  A1      : 0x3ffb1de0  
+A2      : 0x3ffb8e60  A3      : 0x3ffb8f60  A4      : 0x3ffb9290  A5      : 0x000000b7  
+A6      : 0x3ffb9298  A7      : 0x000000b7  A8      : 0x000000e7  A9      : 0x00000000  
+A10     : 0x3ff53000  A11     : 0x6001301c  A12     : 0xcc19cdcd  A13     : 0x00003c30  
+A14     : 0xc0ff3dcf  A15     : 0xc0ff79ff  SAR     : 0x00000000  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0xc0ff79ff  LBEG    : 0x400893b0  LEND    : 0x400893cc  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x40193901:0x3ffb1de0 0x40193d2a:0x3ffb1e20 0x40193f2e:0x3ffb1e50 0x40193ffa:0x3ffb1e80 0x40194c65:0x3ffb1ea0 0x400e03e2:0x3ffb1f30 0x400d662a:0x3ffb1f60 0x40186e89:0x3ffb1f90 0x400d6f42:0x3ffb1fb0 0x400d6f7b:0x3ffb1fe0 0x400d6d5d:0x3ffb2000 0x400d6d89:0x3ffb2030 0x400d3208:0x3ffb2060 0x400d5d85:0x3ffb20b0 0x400e3a64:0x3ffb2130 0x4008e911:0x3ffb2150
+
+
+
+
+ELF file SHA256: 7f99595d3
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+===== KNEETWORK START =====
+[PASS] Audio initialized
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 4 degrees
+Knee angle: 15 degrees
+Knee angle: 27 degrees
+Knee angle: 38 degrees
+Knee angle: 46 degrees
+Knee angle: 56 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 64 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 73 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 90 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+Knee angle: 86 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh)
+Knee angle: 86 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+===== KNEETWORK START =====
+[PASS] Audio initialized
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+[FAIL] No data from IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Hold the leg STRAIGHT and still for 3 seconds...
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Hold the leg STRAIGHT and still for 3 seconds...
+[FAIL] No data from IMU 2 (shin)
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Hold the leg STRAIGHT and still for 3 seconds...
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+Knee angle: 3 degrees
+Knee angle: 12 degrees
+Knee angle: 11 degrees
+Knee angle: 6 degrees
+Knee angle: 6 degrees
+Knee angle: 7 degrees
+Knee angle: 6 degrees
+Knee angle: 6 degrees
+Knee angle: 6 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 5 degrees
+Knee angle: 0 degrees
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Knee angle: 0 degrees
+[FAIL] No data from IMU 1 (thigh)
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+===== KNEETWORK START =====
+[PASS] Audio initialized
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 2 degrees
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Knee angle: 52 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 59 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 65 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 71 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 83 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 88 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 88 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 88 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 36 degrees
+Knee angle: 12 degrees
+Knee angle: 10 degrees
+Knee angle: 7 degrees
+Knee angle: 6 degrees
+Knee angle: 6 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 4 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 4 degrees
+Knee angle: 16 degrees
+Knee angle: 63 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 86 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 90 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 90 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 88 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 85 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 84 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 84 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 84 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 85 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 86 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 90 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 88 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 52 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 22 degrees
+Knee angle: 17 degrees
+Knee angle: 13 degrees
+Knee angle: 12 degrees
+Knee angle: 11 degrees
+Knee angle: 10 degrees
+Knee angle: 10 degrees
+Knee angle: 10 degrees
+Knee angle: 11 degrees
+Knee angle: 10 degrees
+Knee angle: 8 degrees
+Knee angle: 10 degrees
+Knee angle: 9 degrees
+Knee angle: 11 degrees
+Knee angle: 9 degrees
+Knee angle: 5 degrees
+Knee angle: 6 degrees
+Knee angle: 5 degrees
+Knee angle: 5 degrees
+Knee angle: 25 degrees
+Knee angle: 51 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 86 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 85 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 61 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 26 degrees
+Knee angle: 7 degrees
+Knee angle: 5 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 6 degrees
+Knee angle: 9 degrees
+Knee angle: 9 degrees
+Knee angle: 10 degrees
+Knee angle: 10 degrees

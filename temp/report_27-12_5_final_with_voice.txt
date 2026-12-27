@@ -1,0 +1,429 @@
+27/12/2026
+Kneetwork, final version with voice (VOICE_VOLUME 0.05)
+Setup:  on the table, shin IMU tilted by hand
+Result: session 1: 5 of 5 good reps. session 2: 6 reps, 5 good.
+        Voice clear, no dropouts, counting starts only after the leg is straight.
+Note:   two very fast bends (0.8 s) were not counted, as intended.
+----------------------------------------------------------------------
+===== KNEETWORK START =====
+[PASS] Audio initialized
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+.....................ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+===== KNEETWORK START =====
+[PASS] Audio initialized
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+...........
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 6 degrees
+Knee angle: 14 degrees
+Knee angle: 19 degrees
+Knee angle: 23 degrees
+Knee angle: 27 degrees
+Knee angle: 29 degrees
+Knee angle: 32 degrees
+Knee angle: 35 degrees
+Knee angle: 36 degrees
+Knee angle: 44 degrees
+Knee angle: 49 degrees
+Knee angle: 53 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 55 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 62 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 71 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 80 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 88 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 96 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 98 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 99 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 29 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+[SESSION] Start -> calibration step 1 (straighten leg)
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+[CALIB] step 1 | angle 3.0 | need any still position | holding 0.0 s of 3.0 | band 3.0-3.0
+Knee angle: 3 degrees
+[CALIB] step 1 | angle 3.0 | need any still position | holding 0.6 s of 3.0 | band 3.0-3.0
+Knee angle: 3 degrees
+[CALIB] step 1 | angle 3.0 | need any still position | holding 1.2 s of 3.0 | band 3.0-3.0
+Knee angle: 3 degrees
+[CALIB] step 1 | angle 3.0 | need any still position | holding 1.8 s of 3.0 | band 3.0-3.0
+Knee angle: 3 degrees
+[CALIB] step 1 | angle 2.9 | need any still position | holding 2.4 s of 3.0 | band 2.9-3.0
+Knee angle: 3 degrees
+[CALIB] step 1 | angle 3.0 | need any still position | holding 3.0 s of 3.0 | band 2.9-3.0
+[CALIB] Straight saved (held 2.9-3.0 deg) -> step 2 (bend to target)
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+[CALIB] step 2 | angle 6.2 | need >= 20 deg + still | holding 0.0 s of 3.0 | band 2.9-3.0
+Knee angle: 13 degrees
+[CALIB] step 2 | angle 16.0 | need >= 20 deg + still | holding 0.0 s of 3.0 | band 2.9-3.0
+Knee angle: 17 degrees
+[CALIB] step 2 | angle 17.4 | need >= 20 deg + still | holding 0.0 s of 3.0 | band 2.9-3.0
+Knee angle: 20 degrees
+[CALIB] step 2 | angle 22.2 | need >= 20 deg + still | holding 0.3 s of 3.0 | band 20.1-22.2
+Knee angle: 24 degrees
+[CALIB] step 2 | angle 25.0 | need >= 20 deg + still | holding 0.4 s of 3.0 | band 23.5-25.0
+Knee angle: 27 degrees
+[CALIB] step 2 | angle 28.9 | need >= 20 deg + still | holding 0.3 s of 3.0 | band 26.6-28.9
+Knee angle: 30 degrees
+[CALIB] step 2 | angle 30.7 | need >= 20 deg + still | holding 0.4 s of 3.0 | band 30.4-30.7
+Knee angle: 31 degrees
+[CALIB] step 2 | angle 30.8 | need >= 20 deg + still | holding 1.0 s of 3.0 | band 30.4-30.9
+Knee angle: 31 degrees
+[CALIB] step 2 | angle 31.1 | need >= 20 deg + still | holding 1.6 s of 3.0 | band 30.4-31.1
+Knee angle: 31 degrees
+[CALIB] step 2 | angle 31.3 | need >= 20 deg + still | holding 2.2 s of 3.0 | band 30.4-31.3
+Knee angle: 31 degrees
+[CALIB] step 2 | angle 31.3 | need >= 20 deg + still | holding 2.8 s of 3.0 | band 30.4-31.3
+Knee angle: 31 degrees
+[CALIB] Target angle saved: 31.1
+Knee angle: 31 degrees | set 1, reps 0
+Knee angle: 31 degrees | set 1, reps 0
+Knee angle: 27 degrees | set 1, reps 0
+[REP] Leg is straight: counting starts now
+Knee angle: 1 degrees | set 1, reps 0
+Knee angle: 1 degrees | set 1, reps 0
+Knee angle: 1 degrees | set 1, reps 0
+Knee angle: 1 degrees | set 1, reps 0
+Knee angle: 1 degrees | set 1, reps 0
+Knee angle: 1 degrees | set 1, reps 0
+Knee angle: 1 degrees | set 1, reps 0
+Knee angle: 5 degrees | set 1, reps 0
+Knee angle: 23 degrees | set 1, reps 0
+Knee angle: 26 degrees | set 1, reps 0
+Knee angle: 28 degrees | set 1, reps 0
+Knee angle: 29 degrees | set 1, reps 0
+[REP] #1 peak 29.3 (target 31.1) 2.1 s -> good
+Knee angle: 9 degrees | set 1, reps 1
+Knee angle: 1 degrees | set 1, reps 1
+Knee angle: 1 degrees | set 1, reps 1
+Knee angle: 2 degrees | set 1, reps 1
+Knee angle: 21 degrees | set 1, reps 1
+Knee angle: 27 degrees | set 1, reps 1
+Knee angle: 27 degrees | set 1, reps 1
+Knee angle: 28 degrees | set 1, reps 1
+Knee angle: 28 degrees | set 1, reps 1
+Knee angle: 28 degrees | set 1, reps 1
+[REP] #2 peak 28.4 (target 31.1) 2.9 s -> good
+Knee angle: 2 degrees | set 1, reps 2
+Knee angle: 2 degrees | set 1, reps 2
+Knee angle: 2 degrees | set 1, reps 2
+Knee angle: 2 degrees | set 1, reps 2
+Knee angle: 2 degrees | set 1, reps 2
+Knee angle: 21 degrees | set 1, reps 2
+Knee angle: 26 degrees | set 1, reps 2
+Knee angle: 28 degrees | set 1, reps 2
+Knee angle: 30 degrees | set 1, reps 2
+Knee angle: 29 degrees | set 1, reps 2
+[REP] #3 peak 30.5 (target 31.1) 2.5 s -> good
+Knee angle: 1 degrees | set 1, reps 3
+Knee angle: 2 degrees | set 1, reps 3
+Knee angle: 2 degrees | set 1, reps 3
+Knee angle: 11 degrees | set 1, reps 3
+Knee angle: 34 degrees | set 1, reps 3
+Knee angle: 36 degrees | set 1, reps 3
+Knee angle: 35 degrees | set 1, reps 3
+Knee angle: 34 degrees | set 1, reps 3
+Knee angle: 27 degrees | set 1, reps 3
+[REP] #4 peak 36.8 (target 31.1) 2.6 s -> good
+Knee angle: 2 degrees | set 1, reps 4
+Knee angle: 2 degrees | set 1, reps 4
+Knee angle: 2 degrees | set 1, reps 4
+Knee angle: 5 degrees | set 1, reps 4
+Knee angle: 19 degrees | set 1, reps 4
+Knee angle: 25 degrees | set 1, reps 4
+Knee angle: 29 degrees | set 1, reps 4
+Knee angle: 31 degrees | set 1, reps 4
+Knee angle: 31 degrees | set 1, reps 4
+Knee angle: 12 degrees | set 1, reps 4
+[REP] #5 peak 31.3 (target 31.1) 2.5 s -> good [say good rep]
+[SESSION] Ended (sets_done): {"ended_at":{".sv":"timestamp"},"duration_s":28,"reps":5,"good_reps":5,"sets_done":1,"target_reps":5,"target_sets":1,"target_angle":31.1,"max_angle":36.8,"best_safe_angle":36.8,"avg_peak_angle":31.3,"too_far_count":0,"stretch_count":0,"ended_by":"sets_done"}
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+[SESSION] Start -> calibration step 1 (straighten leg)
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+[CALIB] step 1 | angle 1.8 | need any still position | holding 0.0 s of 3.0 | band 1.8-1.8
+Knee angle: 2 degrees
+[CALIB] step 1 | angle 1.8 | need any still position | holding 0.6 s of 3.0 | band 1.8-1.8
+Knee angle: 2 degrees
+[CALIB] step 1 | angle 2.0 | need any still position | holding 1.2 s of 3.0 | band 1.8-2.0
+Knee angle: 2 degrees
+[CALIB] step 1 | angle 1.8 | need any still position | holding 1.8 s of 3.0 | band 1.8-2.0
+Knee angle: 2 degrees
+[CALIB] step 1 | angle 2.1 | need any still position | holding 2.4 s of 3.0 | band 1.8-2.1
+Knee angle: 3 degrees
+[CALIB] step 1 | angle 2.9 | need any still position | holding 3.0 s of 3.0 | band 1.8-2.9
+[CALIB] Straight saved (held 1.8-2.9 deg) -> step 2 (bend to target)
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 5 degrees
+[CALIB] step 2 | angle 12.6 | need >= 20 deg + still | holding 0.0 s of 3.0 | band 1.8-2.9
+Knee angle: 24 degrees
+[CALIB] step 2 | angle 28.5 | need >= 20 deg + still | holding 0.1 s of 3.0 | band 26.7-28.5
+Knee angle: 31 degrees
+[CALIB] step 2 | angle 31.6 | need >= 20 deg + still | holding 0.4 s of 3.0 | band 29.9-31.6
+Knee angle: 32 degrees
+[CALIB] step 2 | angle 31.7 | need >= 20 deg + still | holding 1.0 s of 3.0 | band 29.9-31.7
+Knee angle: 32 degrees
+[CALIB] step 2 | angle 31.7 | need >= 20 deg + still | holding 1.6 s of 3.0 | band 29.9-31.8
+Knee angle: 32 degrees
+[CALIB] step 2 | angle 31.7 | need >= 20 deg + still | holding 2.2 s of 3.0 | band 29.9-31.8
+Knee angle: 32 degrees
+[CALIB] step 2 | angle 31.7 | need >= 20 deg + still | holding 2.8 s of 3.0 | band 29.9-31.8
+[CALIB] Target angle saved: 31.7
+Knee angle: 32 degrees | set 1, reps 0
+Knee angle: 32 degrees | set 1, reps 0
+Knee angle: 32 degrees | set 1, reps 0
+Knee angle: 32 degrees | set 1, reps 0
+Knee angle: 32 degrees | set 1, reps 0
+[REP] Leg is straight: counting starts now
+Knee angle: 4 degrees | set 1, reps 0
+Knee angle: 0 degrees | set 1, reps 0
+Knee angle: 0 degrees | set 1, reps 0
+Knee angle: 0 degrees | set 1, reps 0
+Knee angle: 15 degrees | set 1, reps 0
+Knee angle: 22 degrees | set 1, reps 0
+Knee angle: 27 degrees | set 1, reps 0
+Knee angle: 30 degrees | set 1, reps 0
+Knee angle: 31 degrees | set 1, reps 0
+[REP] #1 peak 30.9 (target 31.7) 2.3 s -> good
+Knee angle: 3 degrees | set 1, reps 1
+Knee angle: 0 degrees | set 1, reps 1
+Knee angle: 28 degrees | set 1, reps 1
+Knee angle: 30 degrees | set 1, reps 1
+[REP] #2 peak 30.8 (target 31.7) 1.1 s -> not to target / too fast
+Knee angle: 0 degrees | set 1, reps 2
+Knee angle: 25 degrees | set 1, reps 2
+Knee angle: 27 degrees | set 1, reps 2
+[REP] not counted: peak 29.9 (needs 22.2), 0.8 s (needs 0.8)
+Knee angle: 1 degrees | set 1, reps 2
+Knee angle: 28 degrees | set 1, reps 2
+Knee angle: 24 degrees | set 1, reps 2
+[REP] not counted: peak 31.0 (needs 22.2), 0.8 s (needs 0.8)
+Knee angle: 0 degrees | set 1, reps 2
+Knee angle: 0 degrees | set 1, reps 2
+Knee angle: 0 degrees | set 1, reps 2
+Knee angle: 0 degrees | set 1, reps 2
+Knee angle: 0 degrees | set 1, reps 2
+Knee angle: 0 degrees | set 1, reps 2
+Knee angle: 22 degrees | set 1, reps 2
+Knee angle: 26 degrees | set 1, reps 2
+Knee angle: 28 degrees | set 1, reps 2
+Knee angle: 31 degrees | set 1, reps 2
+Knee angle: 31 degrees | set 1, reps 2
+[REP] #3 peak 31.4 (target 31.7) 2.3 s -> good [say good rep]
+Knee angle: 0 degrees | set 1, reps 3
+Knee angle: 0 degrees | set 1, reps 3
+Knee angle: 0 degrees | set 1, reps 3
+Knee angle: 0 degrees | set 1, reps 3
+Knee angle: 19 degrees | set 1, reps 3
+Knee angle: 30 degrees | set 1, reps 3
+Knee angle: 31 degrees | set 1, reps 3
+Knee angle: 28 degrees | set 1, reps 3
+[REP] #4 peak 30.9 (target 31.7) 1.8 s -> good
+Knee angle: 0 degrees | set 1, reps 4
+Knee angle: 0 degrees | set 1, reps 4
+Knee angle: 26 degrees | set 1, reps 4
+Knee angle: 29 degrees | set 1, reps 4
+Knee angle: 29 degrees | set 1, reps 4
+[REP] #5 peak 29.4 (target 31.7) 1.7 s -> good
+Knee angle: 6 degrees | set 1, reps 5
+Knee angle: 0 degrees | set 1, reps 5
+Knee angle: 2 degrees | set 1, reps 5
+Knee angle: 28 degrees | set 1, reps 5
+Knee angle: 28 degrees | set 1, reps 5
+Knee angle: 34 degrees | set 1, reps 5
+Knee angle: 37 degrees | set 1, reps 5
+[REP] #6 peak 37.4 (target 31.7) 2.2 s -> good
+[SESSION] Ended (sets_done): {"ended_at":{".sv":"timestamp"},"duration_s":29,"reps":6,"good_reps":5,"sets_done":1,"target_reps":6,"target_sets":1,"target_angle":31.7,"max_angle":37.4,"best_safe_angle":37.4,"avg_peak_angle":31.8,"too_far_count":0,"stretch_count":0,"ended_by":"sets_done"}
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 2 degrees
+Knee angle: 2 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees

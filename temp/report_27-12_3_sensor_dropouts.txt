@@ -1,0 +1,441 @@
+27/12/2026
+Kneetwork, IMU dropouts: two versions on the same wiring
+Part 1: earlier version. Long still periods at 0 and at 77 without a dropout.
+Part 2 (after the restart): slower sensor reading. Many more dropouts, also at rest.
+Result: the slower reading was taken out again. Cause of the dropouts is not proven yet.
+----------------------------------------------------------------------
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 2 degrees
+Knee angle: 1 degrees
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+Knee angle: 13 degrees
+Knee angle: 64 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Knee angle: 80 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 82 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 81 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 75 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 74 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 69 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 75 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 76 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 78 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 77 degrees | WARNING: ANGLE (limit 50)
+[PASS] IMU 1, thigh (0x29)
+[PASS] IMU 2, shin (0x28)
+Connecting to WiFi: ICST
+.......
+[PASS] WiFi connected, IP: 132.68.34.112
+Stretch sensor: OFF
+Hold the leg STRAIGHT and still for 3 seconds...
+[PASS] Straight = 0 degrees. Ready.
+Knee angle: 0 degrees
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 0 degrees
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 0 degrees
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 0 degrees
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 0 degrees
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 0 degrees
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 0 degrees
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 1 degrees
+Knee angle: 0 degrees
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 2 (shin)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 3 degrees
+Knee angle: 16 degrees
+Knee angle: 29 degrees
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 47 degrees
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 91 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 89 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[FAIL] No data from IMU 1 (thigh)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 85 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[FAIL] No data from IMU 1 (thigh)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 80 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh) IMU 2 (shin)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+[BACK] IMU 2 (shin) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 86 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 86 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 87 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 84 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 85 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 85 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 84 degrees | WARNING: ANGLE (limit 50)
+Knee angle: 84 degrees | WARNING: ANGLE (limit 50)
+[FAIL] No data from IMU 1 (thigh)
+[BACK] IMU 1 (thigh) did not answer for a moment (wires: D21, D22, 3V3, GND).
+Knee angle: 18 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 0 degrees
+Knee angle: 3 degrees
+Knee angle: 3 degrees
+Knee angle: 2 degrees
+Knee angle: 4 degrees
