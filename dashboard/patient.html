@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kneetwork — My Knee Session</title>
+
+  <!-- >>> STRETCH SENSOR ON / OFF SWITCH <<<
+       true  = show stretch warnings
+       false = hide everything about the stretch sensor
+       Kneetwork_POC.ino has a switch with the same name: set both to the same word. -->
+  <script>const USE_STRETCH_SENSOR = true;</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b91c1c;
+      --warn-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --primary: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      max-width: 620px;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 1.4rem; margin: 0; }
+    .badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--muted);
+    }
+    .badge.ready { background: var(--ok-bg); color: var(--ok); }
+    .badge.alert { background: var(--warn-bg); color: var(--warn); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .card h2 {
+      font-size: 0.95rem;
+      margin: 0 0 0.75rem 0;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .sub { font-size: 0.88rem; color: var(--muted); }
+
+    /* Settings */
+    .lang-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .lang-row button { flex: 1; min-width: 90px; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+    .switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; cursor: pointer; transition: 0.2s; }
+    .slider::before { content: ""; position: absolute; width: 24px; height: 24px; top: 3px; inset-inline-start: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(22px); }
+    [dir="rtl"] .switch input:checked + .slider::before { transform: translateX(-22px); }
+
+    /* Live angle */
+    .angle-big { font-size: 3.2rem; font-weight: 800; line-height: 1; }
+    .meter { position: relative; height: 18px; background: #e2e8f0; border-radius: 999px; margin: 1rem 0 0.4rem; overflow: hidden; }
+    .meter-fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; background: var(--ok); border-radius: 999px; transition: width 0.3s; }
+    .meter-fill.warn { background: var(--warn); }
+    .meter-target { position: absolute; inset-block: -2px; width: 3px; background: var(--text); display: none; }
+    .meter-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+    .status { margin-top: 0.8rem; padding: 0.7rem 0.9rem; border-radius: 8px; font-weight: 700; font-size: 1.05rem; background: var(--ok-bg); color: var(--ok); }
+    .status.warn { background: var(--warn-bg); color: var(--warn); }
+    .status.amber { background: var(--amber-bg); color: var(--amber); }
+    .status.idle { background: #e2e8f0; color: var(--muted); }
+
+    /* Session */
+    .inputs { display: flex; gap: 1rem; flex-wrap: wrap; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 0.3rem 0 0.25rem; }
+    input[type="number"] { width: 110px; padding: 0.5rem; border: 1px solid #94a3b8; border-radius: 6px; font-size: 1rem; }
+    button {
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    button.primary { background: var(--primary); color: #fff; }
+    button.danger { background: #dc2626; color: #fff; }
+    button.selected { background: var(--primary); color: #fff; }
+    button.big { width: 100%; padding: 0.95rem; font-size: 1.15rem; margin-top: 1rem; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .reps-big { font-size: 3.4rem; font-weight: 800; text-align: center; line-height: 1.1; }
+    .reps-sub { text-align: center; font-size: 1.05rem; font-weight: 600; color: var(--muted); }
+    .step-box { text-align: center; padding: 0.8rem 0.4rem; }
+    .step-box .step-num { font-size: 0.9rem; color: var(--muted); font-weight: 700; }
+    .step-box .step-text { font-size: 1.35rem; font-weight: 800; margin-top: 0.4rem; }
+    .pills { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-top: 0.8rem; }
+    .pill { background: #f1f5f9; border: 1px solid var(--border); padding: 0.3rem 0.7rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
+    .hidden { display: none !important; }
+
+    /* Summary */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; }
+    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.6rem 0.7rem; }
+    .stat .v { font-size: 1.5rem; font-weight: 800; }
+    .stat .k { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .cheer { font-size: 1.1rem; font-weight: 700; color: var(--ok); margin-bottom: 0.7rem; }
+
+    .banner { padding: 0.85rem 1rem; border-radius: 8px; font-weight: 700; margin-bottom: 1rem; display: none; background: var(--warn-bg); color: var(--warn); border: 1px solid #fca5a5; }
+    .banner.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 data-t="title">My knee session</h1>
+    <div id="deviceBadge" class="badge" data-t="dev_waiting">Sleeve: waiting…</div>
+  </header>
+
+  <div id="configBanner" class="banner"></div>
+
+  <!-- 1. Patient settings: language + silent mode -->
+  <div class="card">
+    <h2 data-t="settings">My settings</h2>
+    <label data-t="voice_lang">Voice language</label>
+    <div class="lang-row">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ar">العربية</button>
+      <button type="button" data-lang="he">עברית</button>
+    </div>
+    <div class="switch-row">
+      <div>
+        <div style="font-weight:700" data-t="silent">Silent mode</div>
+        <div class="sub" data-t="silent_hint">Vibration only: no voice and no beeps.</div>
+      </div>
+      <label class="switch" style="margin:0">
+        <input type="checkbox" id="silentInput" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div id="settingsSaved" class="sub" style="margin-top:0.5rem; color: var(--ok); font-weight:600;"></div>
+  </div>
+
+  <!-- 2. Live knee angle + warnings -->
+  <div class="card">
+    <h2 data-t="live">Knee angle now</h2>
+    <div id="angleVal" class="angle-big">-- °</div>
+    <div class="meter">
+      <div id="meterFill" class="meter-fill"></div>
+      <div id="meterTarget" class="meter-target"></div>
+    </div>
+    <div class="meter-legend">
+      <span>0°</span>
+      <span id="limitLbl">--</span>
+    </div>
+    <div id="statusBox" class="status idle" data-t="no_data">No data from the sleeve yet</div>
+  </div>
+
+  <!-- 3. Session -->
+  <div class="card">
+    <h2 data-t="session">Exercise session</h2>
+
+    <!-- idle -->
+    <div id="viewIdle">
+      <div class="inputs">
+        <div>
+          <label for="repsInput" data-t="reps_per_set">Reps per set</label>
+          <input type="number" id="repsInput" value="10" min="1" max="50" />
+        </div>
+        <div>
+          <label for="setsInput" data-t="sets">Sets</label>
+          <input type="number" id="setsInput" value="3" min="1" max="10" />
+        </div>
+      </div>
+      <div class="sub" style="margin-top:0.6rem" data-t="start_hint">When you press Start, the sleeve will guide you with its voice to set your straight and target positions.</div>
+      <button type="button" id="startBtn" class="primary big" data-t="start">Start session</button>
+    </div>
+
+    <!-- waiting for the sleeve to answer -->
+    <div id="viewWaiting" class="hidden step-box">
+      <div class="step-text" id="waitingText" data-t="waiting">Waiting for the sleeve…</div>
+    </div>
+
+    <!-- calibration -->
+    <div id="viewCalib" class="hidden">
+      <div class="step-box">
+        <div class="step-num" id="calibStepNum"></div>
+        <div class="step-text" id="calibStepText"></div>
+      </div>
+      <button type="button" class="danger big" data-stop data-t="cancel">Cancel</button>
+    </div>
+
+    <!-- running -->
+    <div id="viewRunning" class="hidden">
+      <div class="reps-sub" data-t="rep">Rep</div>
+      <div class="reps-big" id="repsBig" dir="ltr">0 / 10</div>
+      <div class="reps-sub" id="setLbl">Set 1 of 3</div>
+      <div class="pills">
+        <span class="pill"><span data-t="good_reps">Good reps</span>: <span id="goodLbl">0</span></span>
+        <span class="pill"><span data-t="target">Target</span>: <span id="targetLbl">--</span>°</span>
+        <span class="pill"><span data-t="time">Time</span>: <span id="timeLbl">0:00</span></span>
+      </div>
+      <button type="button" class="danger big" data-stop data-t="stop">End session</button>
+    </div>
+  </div>
+
+  <!-- 4. Last session summary (US #8) -->
+  <div class="card" id="summaryCard">
+    <h2 data-t="last_session">Last session</h2>
+    <div id="summaryEmpty" class="sub" data-t="no_sessions">No sessions yet. Your summary will show here.</div>
+    <div id="summaryBody" class="hidden">
+      <div class="cheer" id="cheerLbl"></div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="sReps">0</div><div class="k" data-t="s_reps">Reps done</div></div>
+        <div class="stat"><div class="v" id="sGood">0</div><div class="k" data-t="s_good">Reps with good form</div></div>
+        <div class="stat"><div class="v" id="sSets">0</div><div class="k" data-t="s_sets">Sets done</div></div>
+        <div class="stat"><div class="v" id="sTime">0:00</div><div class="k" data-t="s_time">Time</div></div>
+        <div class="stat"><div class="v" id="sBest">--</div><div class="k" data-t="s_best">Best safe bend</div></div>
+        <div class="stat"><div class="v" id="sWarn">0</div><div class="k" data-t="s_warn">Warnings</div></div>
+      </div>
+      <div class="sub" id="sWhen" style="margin-top:0.6rem"></div>
+    </div>
+  </div>
+
+  <!-- 5. Progress (US #9, US #11) -->
+  <div class="card">
+    <h2 data-t="progress">My progress</h2>
+    <div class="pills" style="justify-content:flex-start; margin:0 0 0.8rem">
+      <span class="pill"><span data-t="week_sessions">Sessions this week</span>: <span id="weekCount">0</span></span>
+      <span class="pill"><span data-t="week_minutes">Active minutes this week</span>: <span id="weekMin">0</span></span>
+    </div>
+    <canvas id="progressChart" height="140"></canvas>
+  </div>
+
+  <!-- Loads local git-ignored window.FIREBASE_CONFIG (same file as the physio dashboard) -->
+  <script src="config.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getDatabase, ref, onValue, set, update, query, limitToLast
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+    // ---------------------------------------------------------------
+    // Texts in 3 languages (Arabic + Hebrew: please let a native speaker check)
+    // ---------------------------------------------------------------
+    const T = {
+      en: {
+        title: "My knee session", settings: "My settings", voice_lang: "Language (voice + this page)",
+        silent: "Silent mode", silent_hint: "Vibration only: no voice and no beeps.", saved: "Saved ✓",
+        live: "Knee angle now", no_data: "No data from the sleeve yet", no_signal: "No signal from the sleeve. Is it on and connected to Wi-Fi?", not_ready: "The sleeve can't read its sensor. Check the sleeve, then turn it off and on.", safe: "Good, you're in the safe range",
+        too_far: "Too far, ease back", stretch: "Careful, slow down", limit: "Limit",
+        session: "Exercise session", reps_per_set: "Reps per set", sets: "Sets",
+        start_hint: "When you press Start, the sleeve will guide you with its voice to set your straight and target positions.",
+        start: "Start session", waiting: "Waiting for the sleeve…", no_answer: "The sleeve didn't answer. Is it on and connected to Wi-Fi?",
+        cancel: "Cancel", stop: "End session", step: "Step {n} of 2",
+        calib1: "Straighten your leg and hold still", calib2: "Now bend to your target angle and hold",
+        rep: "Rep", set_of: "Set {a} of {b}", good_reps: "Good reps", target: "Target", time: "Time",
+        last_session: "Last session", no_sessions: "No sessions yet. Your summary will show here.",
+        s_reps: "Reps done", s_good: "Reps with good form", s_sets: "Sets done", s_time: "Time",
+        s_best: "Best safe bend", s_warn: "Warnings",
+        cheer_great: "Great job! All reps with good form.", cheer_good: "Well done! Keep it up.", cheer_none: "Session ended.",
+        progress: "My progress", week_sessions: "Sessions this week", week_minutes: "Active minutes this week",
+        chart_best: "Best safe bend (°)", chart_target: "Target (°)",
+        dev_waiting: "Sleeve: waiting…", dev_ready: "Sleeve: ready", dev_not_ready: "Sleeve: not ready", dev_paused: "Sleeve: no signal",
+        missing_config: "MISSING CONFIG: Copy config.example.js to config.js and add your Firebase Web App credentials."
+      },
+      ar: {
+        title: "جلسة ركبتي", settings: "إعداداتي", voice_lang: "اللغة (الصوت + هذه الصفحة)",
+        silent: "الوضع الصامت", silent_hint: "اهتزاز فقط: بدون صوت وبدون صفير.", saved: "تم الحفظ ✓",
+        live: "زاوية الركبة الآن", no_data: "لا توجد بيانات من الكُمّ بعد", no_signal: "لا توجد إشارة من الكُمّ. هل هو مشغّل ومتصل بالواي فاي؟", not_ready: "الكُمّ لا يستطيع قراءة المستشعر. افحص الكُمّ ثم أطفئه وشغّله من جديد.", safe: "جيد، أنت ضمن النطاق الآمن",
+        too_far: "أكثر من اللازم، ارجع قليلاً", stretch: "انتبه، تمهّل", limit: "الحد",
+        session: "جلسة التمارين", reps_per_set: "عدد التكرارات في المجموعة", sets: "المجموعات",
+        start_hint: "عند الضغط على ابدأ، سيرشدك الكُمّ بالصوت لضبط وضعية الساق المستقيمة والزاوية المستهدفة.",
+        start: "ابدأ الجلسة", waiting: "بانتظار الكُمّ…", no_answer: "الكُمّ لم يستجب. هل هو مشغّل ومتصل بالواي فاي؟",
+        cancel: "إلغاء", stop: "إنهاء الجلسة", step: "الخطوة {n} من 2",
+        calib1: "افرد ساقك وابقَ ثابتاً", calib2: "الآن اثنِ ركبتك إلى الزاوية المستهدفة وابقَ ثابتاً",
+        rep: "التكرار", set_of: "المجموعة {a} من {b}", good_reps: "تكرارات جيدة", target: "الهدف", time: "الوقت",
+        last_session: "آخر جلسة", no_sessions: "لا توجد جلسات بعد. سيظهر الملخص هنا.",
+        s_reps: "التكرارات", s_good: "تكرارات بأداء صحيح", s_sets: "المجموعات", s_time: "الوقت",
+        s_best: "أفضل ثني آمن", s_warn: "التحذيرات",
+        cheer_great: "عمل رائع! كل التكرارات بأداء صحيح.", cheer_good: "أحسنت! استمر.", cheer_none: "انتهت الجلسة.",
+        progress: "تقدّمي", week_sessions: "جلسات هذا الأسبوع", week_minutes: "دقائق التمرين هذا الأسبوع",
+        chart_best: "أفضل ثني آمن (°)", chart_target: "الهدف (°)",
+        dev_waiting: "الكُمّ: بالانتظار…", dev_ready: "الكُمّ: جاهز", dev_not_ready: "الكُمّ: غير جاهز", dev_paused: "الكُمّ: لا إشارة",
+        missing_config: "ملف الإعداد مفقود: انسخ config.example.js إلى config.js وأضف بيانات Firebase."
+      },
+      he: {
+        title: "האימון שלי", settings: "ההגדרות שלי", voice_lang: "שפה (קול + הדף הזה)",
+        silent: "מצב שקט", silent_hint: "רטט בלבד: בלי קול ובלי צפצופים.", saved: "נשמר ✓",
+        live: "זווית הברך עכשיו", no_data: "עדיין אין נתונים מהשרוול", no_signal: "אין אות מהשרוול. האם הוא דולק ומחובר ל-Wi-Fi?", not_ready: "השרוול לא מצליח לקרוא את החיישן. בדוק/י את השרוול, ואז כבה/י והדלק/י אותו.", safe: "טוב, את/ה בטווח הבטוח",
+        too_far: "יותר מדי, חזור/י קצת אחורה", stretch: "זהירות, לאט יותר", limit: "גבול",
+        session: "אימון", reps_per_set: "חזרות בסט", sets: "סטים",
+        start_hint: "כשתלחצ/י על התחל, השרוול ידריך אותך בקול לקבוע את מצב הרגל הישרה ואת זווית היעד.",
+        start: "התחל אימון", waiting: "מחכה לשרוול…", no_answer: "השרוול לא ענה. האם הוא דולק ומחובר ל-Wi-Fi?",
+        cancel: "ביטול", stop: "סיום אימון", step: "שלב {n} מתוך 2",
+        calib1: "ישר/י את הרגל ותישאר/י בלי לזוז", calib2: "עכשיו כופף/י לזווית היעד ותחזיק/י",
+        rep: "חזרה", set_of: "סט {a} מתוך {b}", good_reps: "חזרות טובות", target: "יעד", time: "זמן",
+        last_session: "האימון האחרון", no_sessions: "עדיין אין אימונים. הסיכום יופיע כאן.",
+        s_reps: "חזרות", s_good: "חזרות בביצוע נכון", s_sets: "סטים", s_time: "זמן",
+        s_best: "הכיפוף הבטוח הטוב ביותר", s_warn: "אזהרות",
+        cheer_great: "כל הכבוד! כל החזרות בביצוע נכון.", cheer_good: "יפה מאוד! תמשיך/י כך.", cheer_none: "האימון הסתיים.",
+        progress: "ההתקדמות שלי", week_sessions: "אימונים השבוע", week_minutes: "דקות אימון השבוע",
+        chart_best: "הכיפוף הבטוח הטוב ביותר (°)", chart_target: "יעד (°)",
+        dev_waiting: "שרוול: מחכה…", dev_ready: "שרוול: מוכן", dev_not_ready: "שרוול: לא מוכן", dev_paused: "שרוול: אין אות",
+        missing_config: "חסר קובץ הגדרות: העתק/י את config.example.js ל-config.js והוסף/י את פרטי Firebase."
+      }
+    };
+
+    let lang = "en";
+    const t = (key, vars = {}) => (T[lang][key] || T.en[key] || key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+
+    function applyLanguage(newLang) {
+      lang = T[newLang] ? newLang : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        // only replace elements that still show a translatable label
+        if (!el.dataset.dynamic) el.textContent = t(el.dataset.t);
+      });
+      document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("selected", b.dataset.lang === lang));
+      renderAll();
+    }
+
+    // ---------------------------------------------------------------
+    // Firebase
+    // ---------------------------------------------------------------
+    if (!window.FIREBASE_CONFIG || window.FIREBASE_CONFIG.apiKey === "YOUR_API_KEY") {
+      const b = document.getElementById("configBanner");
+      b.textContent = T.en.missing_config;
+      b.className = "banner show";
+      throw new Error("Missing local config.js");
+    }
+    const app = initializeApp(window.FIREBASE_CONFIG);
+    const db = getDatabase(app);
+
+    // Current data
+    let live = null;            // /live
+    let lastPacketMs = 0;       // when the sleeve last sent something NEW (0 = not since the page opened)
+    let gotFirstLive = false;   // the first /live value may be old data saved in Firebase
+    const pageOpenedMs = Date.now();
+    const SIGNAL_LOST_MS = 8000;    // no news this long -> "no signal", hide the angle (was 4000: too short, gave false "no signal")
+    const SESSION_LOST_MS = 10000;  // no news this long -> leave the calibration / running view
+    const heardWithin = (ms) => lastPacketMs > 0 && Date.now() - lastPacketMs < ms;
+    let angleLimit = 45;        // /config/angle_threshold (set by the physiotherapist)
+    let sessions = [];          // /sessions (last 60)
+    let waitingSince = 0;       // after pressing Start/Stop, until the sleeve answers
+    let waitingFor = null;      // "start" | "stop"
+
+    const $ = (id) => document.getElementById(id);
+    const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+    // ---------- live ----------
+    function renderLive() {
+      const badge = $("deviceBadge");
+      const fresh = heardWithin(SIGNAL_LOST_MS);
+      // Just opened: give the sleeve a moment before saying "no signal"
+      const justOpened = lastPacketMs === 0 && Date.now() - pageOpenedMs < SIGNAL_LOST_MS;
+      if (!live || justOpened) {
+        badge.textContent = t("dev_waiting"); badge.className = "badge";
+      } else if (!fresh) {
+        badge.textContent = t("dev_paused"); badge.className = "badge alert";
+      } else if (live.ready) {
+        badge.textContent = t("dev_ready"); badge.className = "badge ready";
+      } else {
+        badge.textContent = t("dev_not_ready"); badge.className = "badge alert";
+      }
+
+      $("limitLbl").textContent = `${t("limit")}: ${angleLimit.toFixed(0)}°`;
+      const box = $("statusBox");
+      if (!live || !fresh || !live.ready) {
+        // Never show an old angle or "safe" when the sleeve is not sending or can't read its sensor
+        $("angleVal").textContent = "-- °";
+        $("meterFill").style.width = "0";
+        $("meterFill").classList.remove("warn");
+        $("meterTarget").style.display = "none";
+        if (live && fresh) { box.textContent = t("not_ready"); box.className = "status amber"; }
+        else { box.textContent = t(!live || justOpened ? "no_data" : "no_signal"); box.className = "status idle"; }
+        return;
+      }
+
+      const angle = Number(live.angle_deg) || 0;
+      $("angleVal").textContent = `${angle.toFixed(0)}°`;
+      const scaleMax = Math.max(angleLimit * 1.25, 10);
+      const fill = $("meterFill");
+      fill.style.width = `${Math.min(100, (angle / scaleMax) * 100)}%`;
+      const reason = String(live.warning_reason || "NONE");
+      const tooFar = reason.includes("ANGLE");
+      const stretch = USE_STRETCH_SENSOR && reason.includes("STRETCH");
+      fill.classList.toggle("warn", tooFar);
+
+      const s = live.session || {};
+      const marker = $("meterTarget");
+      if (s.state === "running" && s.target_angle) {
+        marker.style.display = "block";
+        marker.style.insetInlineStart = `${Math.min(100, (s.target_angle / scaleMax) * 100)}%`;
+      } else {
+        marker.style.display = "none";
+      }
+
+      if (tooFar) { box.textContent = t("too_far"); box.className = "status warn"; }
+      else if (stretch) { box.textContent = t("stretch"); box.className = "status amber"; }
+      else { box.textContent = t("safe"); box.className = "status"; }
+    }
+
+    // ---------- session ----------
+    function show(viewId) {
+      ["viewIdle", "viewWaiting", "viewCalib", "viewRunning"].forEach((v) => $(v).classList.toggle("hidden", v !== viewId));
+    }
+
+    function renderSession() {
+      // An old session state (sleeve turned off in the middle) counts as "idle"
+      const s = (heardWithin(SESSION_LOST_MS) && live && live.session) || { state: "idle" };
+
+      // The sleeve answered the button?
+      if (waitingFor === "start" && s.state !== "idle") waitingFor = null;
+      if (waitingFor === "stop" && s.state === "idle") waitingFor = null;
+
+      // No answer for a while: show the message, then give the Start button back
+      if (waitingFor && Date.now() - waitingSince > 16000) waitingFor = null;
+
+      if (waitingFor) {
+        show("viewWaiting");
+        $("waitingText").textContent = Date.now() - waitingSince > 8000 ? t("no_answer") : t("waiting");
+        return;
+      }
+
+      if (s.state === "calibrating_straight" || s.state === "calibrating_bend") {
+        const n = s.state === "calibrating_straight" ? 1 : 2;
+        $("calibStepNum").textContent = t("step", { n });
+        $("calibStepText").textContent = t(n === 1 ? "calib1" : "calib2");
+        show("viewCalib");
+      } else if (s.state === "running") {
+        $("repsBig").textContent = `${s.set_reps ?? 0} / ${s.target_reps ?? "-"}`;
+        $("setLbl").textContent = t("set_of", { a: Math.min((s.sets_done ?? 0) + 1, s.target_sets ?? 1), b: s.target_sets ?? "-" });
+        $("goodLbl").textContent = s.good_reps ?? 0;
+        $("targetLbl").textContent = s.target_angle ? Number(s.target_angle).toFixed(0) : "--";
+        $("timeLbl").textContent = fmtTime(s.elapsed_s ?? 0);
+        show("viewRunning");
+      } else {
+        show("viewIdle");
+      }
+    }
+
+    async function sendCommand(command) {
+      const payload = { command, cmd_id: Date.now() };
+      if (command === "start") {
+        payload.target_reps = Math.max(1, Math.min(50, parseInt($("repsInput").value, 10) || 10));
+        payload.target_sets = Math.max(1, Math.min(10, parseInt($("setsInput").value, 10) || 3));
+      }
+      waitingFor = command;
+      waitingSince = Date.now();
+      renderSession();
+      await set(ref(db, "patient/control"), payload);
+    }
+
+    $("startBtn").addEventListener("click", () => sendCommand("start"));
+    document.querySelectorAll("[data-stop]").forEach((b) => b.addEventListener("click", () => sendCommand("stop")));
+
+    // ---------- summary + progress ----------
+    function renderSummary() {
+      const last = sessions[sessions.length - 1];
+      $("summaryEmpty").classList.toggle("hidden", !!last);
+      $("summaryBody").classList.toggle("hidden", !last);
+      if (last) {
+        $("sReps").textContent = last.reps ?? 0;
+        $("sGood").textContent = last.reps ? `${last.good_reps ?? 0} (${Math.round(100 * (last.good_reps ?? 0) / last.reps)}%)` : "0";
+        $("sSets").textContent = `${last.sets_done ?? 0} / ${last.target_sets ?? "-"}`;
+        $("sTime").textContent = fmtTime(last.duration_s ?? 0);
+        $("sBest").textContent = last.best_safe_angle ? `${Number(last.best_safe_angle).toFixed(0)}°` : "--";
+        $("sWarn").textContent = (last.too_far_count ?? 0) + (USE_STRETCH_SENSOR ? (last.stretch_count ?? 0) : 0);
+        $("cheerLbl").textContent = !last.reps ? t("cheer_none")
+          : (last.good_reps === last.reps ? t("cheer_great") : t("cheer_good"));
+        $("sWhen").textContent = last.ended_at ? new Date(last.ended_at).toLocaleString(lang === "en" ? undefined : lang) : "";
+      }
+
+      // This week (since Sunday)
+      const now = new Date();
+      const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay()).getTime();
+      const thisWeek = sessions.filter((s) => (s.ended_at || 0) >= weekStart);
+      $("weekCount").textContent = thisWeek.length;
+      $("weekMin").textContent = Math.round(thisWeek.reduce((sum, s) => sum + (s.duration_s || 0), 0) / 60);
+
+      // Progress chart: best safe bend per session (US #9)
+      const withReps = sessions.filter((s) => s.reps > 0).slice(-15);
+      progressChart.data.labels = withReps.map((s) => s.ended_at ? new Date(s.ended_at).toLocaleDateString(lang === "en" ? undefined : lang, { day: "numeric", month: "short" }) : "");
+      progressChart.data.datasets[0].data = withReps.map((s) => s.best_safe_angle || null);
+      progressChart.data.datasets[1].data = withReps.map((s) => s.target_angle || null);
+      progressChart.data.datasets[0].label = t("chart_best");
+      progressChart.data.datasets[1].label = t("chart_target");
+      progressChart.update();
+    }
+
+    const progressChart = new Chart($("progressChart"), {
+      type: "line",
+      data: {
+        labels: [],
+        datasets: [
+          { label: "", data: [], borderColor: "#2563eb", backgroundColor: "rgba(37,99,235,0.12)", borderWidth: 2, tension: 0.25, fill: true },
+          { label: "", data: [], borderColor: "#94a3b8", borderWidth: 2, borderDash: [6, 6], pointRadius: 0, fill: false }
+        ]
+      },
+      options: { responsive: true, animation: false, scales: { y: { suggestedMin: 0, suggestedMax: 90, title: { display: true, text: "°" } } } }
+    });
+
+    function renderAll() { renderLive(); renderSession(); renderSummary(); }
+
+    // ---------- listeners ----------
+    onValue(ref(db, "live"), (snap) => {
+      live = snap.val();
+      if (live && gotFirstLive) lastPacketMs = Date.now();
+      gotFirstLive = true;
+      renderLive();
+      renderSession();
+    });
+
+    onValue(ref(db, "config"), (snap) => {
+      const c = snap.val();
+      if (c && c.angle_threshold !== undefined) angleLimit = Number(c.angle_threshold);
+      renderLive();
+    });
+
+    onValue(query(ref(db, "sessions"), limitToLast(60)), (snap) => {
+      const list = [];
+      snap.forEach((child) => { list.push(child.val()); });
+      sessions = list;
+      renderSummary();
+    });
+
+    let settingsLoaded = false;
+    onValue(ref(db, "patient/settings"), (snap) => {
+      const s = snap.val() || {};
+      $("silentInput").checked = !!s.silent;
+      if (!settingsLoaded || (s.language && s.language !== lang)) applyLanguage(s.language || "en");
+      settingsLoaded = true;
+    });
+
+    // ---------- settings buttons ----------
+    async function saveSettings(changes) {
+      await update(ref(db, "patient/settings"), changes);
+      $("settingsSaved").textContent = t("saved");
+      setTimeout(() => { $("settingsSaved").textContent = ""; }, 1800);
+    }
+    document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+      applyLanguage(b.dataset.lang);
+      saveSettings({ language: b.dataset.lang });
+    }));
+    $("silentInput").addEventListener("change", (e) => saveSettings({ silent: e.target.checked }));
+
+    // Freshness + "no answer" timer
+    setInterval(() => { renderLive(); renderSession(); }, 1000);
+
+    applyLanguage("en");
+  </script>
+</body>
+</html>
