@@ -1,0 +1,367 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15592
+load:0x40080400,len:3164
+entry 0x4008059c
+Speaker test started!
+TEST 1: Frequency
+TEST 2: Volume
+TEST 3: Warning alert
+Test sequence completed
+TEST 1: Frequency
+TEST 2: Volume
+TEST 3: Warning alert
+Test sequence completed
+TEST 1: Frequency
+TEST 2: Volume
+TEST 3: Warning alert
+Test sequence completed
+TEST 1: Frequency
+TEST 2: Volume
+TEST 3: Warning alert
+Test sequence completed
+TEST 1: Frequency
+TEST 2: Volume
+TEST 3: Warning alert
+Test sequence completed
+TEST 1: Frequency
+TEST 2: Volume
+
+[2/3] Scanning I2C bus (SDA=D21, SCL=D22, 100 kHz)...
+  -> Found device at 0x28 (expected IMU #2)
+  -> Found device at 0x29 (expected IMU #1)
+  -> Total devices found: 2
+
+[3/3] Initializing BNO055 IMUs...
+  -> IMU #1 (0x29): PASS — initialized (IMUPLUS).
+  -> IMU #2 (0x28): PASS — initialized (IMUPLUS).
+
+--------------------------------------------------
+SUMMARY: I2S=PASS | IMU#1(0x29)=PASS | IMU#2(0x28)=PASS
+[AUDIO] Soft IMU PASS cue (E4 -> G4)...
+Hold still briefly, then tilt EACH IMU one at a time (>5 deg) to verify independence.
+--------------------------------------------------
+
+IMU1(0x29): H=   1.1 R= -87.8 P=   2.2 [G:0 A:0]  IMU2(0x28): H= 356.3 R=  10.3 P=-179.6 [G:3 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4640
+load:0x40078000,len:15592
+load:0x40080400,len:3164
+entry 0x4008059c
+
+===== KNEETWORK SPEAKER-FIRST + DUAL-IMU TEST =====
+Commands: 's' + Enter (replay soft chime) | 'i' + Enter (re-scan I2C)
+
+[1/3] Initializing I2S speaker (DIN=D25, BCLK=D26, LRC=D27)...
+  -> I2S init: PASS
+  -> Playing soft startup speaker check (C4 -> E4 -> G4)...
+
+[2/3] Scanning I2C bus (SDA=D21, SCL=D22, 100 kHz)...
+  -> Found device at 0x28 (expected IMU #2)
+  -> Found device at 0x29 (expected IMU #1)
+  -> Total devices found: 2
+
+[3/3] Initializing BNO055 IMUs...
+  -> IMU #1 (0x29): PASS — initialized (IMUPLUS).
+  -> IMU #2 (0x28): PASS — initialized (IMUPLUS).
+
+--------------------------------------------------
+SUMMARY: I2S=PASS | IMU#1(0x29)=PASS | IMU#2(0x28)=PASS
+[AUDIO] Soft IMU PASS cue (E4 -> G4)...
+Hold still briefly, then tilt EACH IMU one at a time (>5 deg) to verify independence.
+--------------------------------------------------
+
+IMU1(0x29): H= 359.8 R= -87.9 P=   2.0 [G:3 A:0]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:3 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): DISCONNECTED!  
+
+[2/3] Scanning I2C bus (SDA=D21, SCL=D22, 100 kHz)...
+  -> Found device at 0x28 (expected IMU #2)
+  -> Found device at 0x29 (expected IMU #1)
+  -> Total devices found: 2
+
+[3/3] Initializing BNO055 IMUs...
+  -> IMU #1 (0x29): PASS — initialized (IMUPLUS).
+  -> IMU #2 (0x28): PASS — initialized (IMUPLUS).
+
+--------------------------------------------------
+SUMMARY: I2S=PASS | IMU#1(0x29)=PASS | IMU#2(0x28)=PASS
+[AUDIO] Soft IMU PASS cue (E4 -> G4)...
+Hold still briefly, then tilt EACH IMU one at a time (>5 deg) to verify independence.
+--------------------------------------------------
+
+IMU1(0x29): H=   4.3 R= -87.8 P=   0.9 [G:0 A:0]  IMU2(0x28): H= 359.5 R=  11.0 P= 179.8 [G:0 A:0]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+IMU1(0x29): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  IMU2(0x28): H=   0.0 R=   0.0 P=   0.0 [G:0 A:0 MOVED]  
+
+[2/3] Scanning I2C (SDA=D21, SCL=D22, 100 kHz)...
+  -> Found 0x28 (IMU #2)
+  -> Found 0x29 (IMU #1)
+  -> Total: 2 | Bus/timeout errs: 0
+
+[3/3] Initializing BNO055 IMUs...
+  -> IMU #1 (0x29): PASS (IMUPLUS)
+  -> IMU #2 (0x28): PASS (IMUPLUS)
+
+SUMMARY: I2S=PASS | IMU#1(0x29)=PASS | IMU#2(0x28)=PASS
+Expect: ID=0xA0 M=0x08 E=0x00 (M=0x00 means the chip reset to CONFIG_MODE).
+
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   0.1 R= -87.8 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.6 R=   9.7 P= 179.4 [G:0 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   0.8 R= -87.8 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.7 R=   9.6 P= 179.4 [G:0 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   0.7 R= -87.8 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.7 R=   9.5 P= 179.4 [G:0 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   0.7 R= -87.8 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.7 R=   9.6 P= 179.4 [G:0 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   0.0 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.6 R=   9.8 P= 179.4 [G:0 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 359.1 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=   9.9 P= 179.4 [G:0 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 359.2 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=   9.9 P= 179.4 [G:0 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 359.2 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=   9.9 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 359.2 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=   9.9 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 359.1 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=   9.9 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.7 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.1 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   6.4 R=  10.2 P= 179.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   9.6 R=  15.4 P=-178.2 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 342.1 R=  74.5 P= 179.8 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 315.9 R=  58.2 P=  38.6 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 316.9 R=  54.4 P=  40.3 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 322.7 R=  55.8 P=  37.1 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 342.2 R=  69.9 P=  54.0 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 344.9 R=  71.4 P=  65.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 345.7 R=  53.9 P=  65.0 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 339.8 R=  19.9 P=  30.1 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 333.8 R=  26.4 P=  46.9 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 330.4 R=  34.8 P=  44.8 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 326.8 R=  36.8 P=  50.2 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 307.4 R=  12.3 P=  51.5 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 320.0 R=  26.2 P=  48.9 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 317.8 R=  21.6 P=  51.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 264.2 R= -28.8 P=  50.2 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 261.3 R= -27.8 P=  48.9 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 266.6 R= -27.0 P=  58.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 194.0 R= -42.6 P=   0.6 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 202.2 R= -45.1 P=  33.0 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 312.6 R=  15.0 P=  83.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 176.3 R= -22.9 P= -21.0 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 255.9 R= -44.9 P= 118.2 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 227.0 R= -34.9 P=  54.9 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.4 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 235.4 R= -52.1 P= 111.2 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 244.1 R= -45.1 P=  81.3 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 243.6 R= -43.8 P= 103.1 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 259.6 R= -31.8 P=  96.1 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 273.8 R= -26.3 P= 103.5 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 267.1 R= -34.1 P=  99.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 161.9 R= -48.1 P= -33.6 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 233.7 R= -35.9 P=  88.6 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 209.9 R= -51.4 P= 100.2 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 185.2 R= -62.6 P=  43.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 326.5 R=  36.5 P= 114.4 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 347.6 R=  37.9 P= 144.9 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.5 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 354.8 R=  40.1 P= 149.0 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 358.8 R= -87.9 P=   1.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   0.2 R=  39.4 P= 152.9 [G:3 A:1]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 359.1 R= -87.8 P=   1.4 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   4.2 R=  39.2 P= 155.0 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 350.6 R= -49.2 P=-172.6 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  47.4 R=   9.3 P= 178.3 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 351.6 R= -47.9 P=-174.6 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  45.2 R=   9.2 P= 178.4 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 357.8 R= -80.0 P=  49.3 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 359.3 R=  50.9 P= 147.9 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 353.8 R= -77.9 P= 167.9 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  42.2 R=  26.0 P= 175.2 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 344.4 R= -48.4 P=-172.8 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  34.7 R=   7.3 P= 179.3 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 343.1 R= -46.6 P=-172.6 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  33.9 R=   8.1 P= 179.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 343.1 R= -47.1 P=-172.6 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  34.2 R=   8.2 P= 179.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 342.9 R= -45.8 P=-172.7 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  33.8 R=   8.5 P= 179.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 349.1 R= -64.3 P=-178.4 [G:3 A:1]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  41.2 R=  18.4 P= 178.7 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   5.8 R= -69.8 P=  77.5 [G:3 A:1]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  27.3 R=  47.6 P= 168.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   4.8 R= -68.8 P=  73.2 [G:3 A:1]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  20.3 R=  49.1 P= 164.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 348.1 R= -88.7 P=   1.2 [G:3 A:1]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  44.2 R=  33.1 P= 168.7 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 348.8 R= -88.8 P=   1.1 [G:3 A:1]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  44.6 R=  32.2 P= 169.4 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 357.4 R= -78.3 P=  93.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  42.2 R=  35.8 P= 174.7 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  22.4 R= -55.6 P=  92.5 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  37.9 R=  44.2 P=-179.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  31.1 R= -47.2 P=  92.4 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  40.2 R=  47.1 P=-178.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  30.8 R= -47.4 P=  92.7 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  40.1 R=  46.8 P=-178.2 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  30.8 R= -47.4 P=  92.8 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  40.2 R=  46.9 P=-178.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  30.3 R= -47.9 P=  92.8 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  40.2 R=  46.9 P=-178.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  30.2 R= -48.0 P=  92.8 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  40.2 R=  46.8 P=-178.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  30.0 R= -48.2 P=  92.8 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  14.2 R=  71.2 P= 114.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  28.2 R= -51.0 P=  92.5 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 319.8 R=  25.3 P=  88.9 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  27.7 R= -51.2 P=  92.6 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 298.6 R=   8.0 P=  84.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  28.2 R= -50.8 P=  92.4 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 289.0 R=   1.6 P=  83.6 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  28.2 R= -50.8 P=  92.4 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 276.3 R=  -4.0 P=  83.9 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  28.4 R= -50.6 P=  92.4 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 284.4 R=   0.4 P=  92.5 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  28.4 R= -50.6 P=  92.4 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 310.7 R=  13.6 P=  91.9 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  29.5 R= -49.6 P=  92.6 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 331.8 R=  30.9 P=  95.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  35.9 R= -44.1 P=  93.1 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 289.2 R= -15.0 P=  85.2 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  45.2 R= -36.8 P=  93.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 310.2 R=  -2.8 P=  86.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  19.9 R= -59.3 P=  91.7 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 283.6 R= -41.8 P= 124.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 359.9 R= -79.5 P=  86.4 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 271.8 R= -49.1 P= 117.5 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  33.2 R= -48.9 P=  93.1 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 334.6 R= -18.8 P=  84.2 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  28.5 R= -53.5 P=  92.8 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H= 320.7 R= -21.2 P=  90.0 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   3.2 R= -77.9 P=  87.6 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=   1.3 R=  29.8 P=  55.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=  33.9 R= -48.6 P=  92.8 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  18.1 R=  48.9 P=  62.9 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H=   1.5 R= -77.9 P=  89.1 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  22.8 R=  54.7 P= 145.2 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 344.6 R= -87.5 P=-177.5 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  72.2 R=  37.7 P= 158.6 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 345.1 R= -87.9 P=-177.9 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  72.1 R=  37.1 P= 160.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 345.3 R= -88.2 P=-178.2 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  71.9 R=  36.9 P= 161.6 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 345.6 R= -88.5 P=-178.5 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  72.1 R=  36.9 P= 162.2 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 345.8 R= -88.6 P=-178.6 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  72.1 R=  36.9 P= 162.4 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 345.8 R= -88.7 P=-178.7 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  72.1 R=  36.8 P= 162.8 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 345.8 R= -88.7 P=-178.7 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  72.0 R=  36.7 P= 163.1 [G:3 A:0]  
+IMU1(0x29): ID=0xA0 M=0x08 E=0x00 H= 345.8 R= -88.7 P=-178.7 [G:3 A:0]  IMU2(0x28): ID=0xA0 M=0x08 E=0x00 H=  72.0 R=  36.7 P= 163.2 [G:3 A:0]  
